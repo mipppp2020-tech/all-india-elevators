@@ -1,0 +1,31 @@
+{
+  "overview": "ALL INDIA ELEVATORS COMPANY (AIEC) is a full-stack, production-ready SaaS platform for India's elevator services market. It powers a four-sided marketplace connecting building owners, field technicians, platform admins, and OEM partners — with a full 11-state job lifecycle engine, RBAC, compliance enforcement (IS 17900:2025), Stripe payments, GST financials, and real-time admin analytics. Built on the Internet Computer with Motoko backend and React + TypeScript frontend.",
+  "features": [
+    "Full 11-state job lifecycle engine with server-side state machine and immutable audit trail",
+    "Role-based access control (Admin, Client, Technician) with Internet Identity login",
+    "5-step booking wizard with emergency SOS and one-tap job creation",
+    "Stripe payment integration with GST (CGST/SGST/IGST) calculation and payout management",
+    "IS 17900:2025 compliance enforcement — mandatory checklist gates before job closure",
+    "Interactive Kanban dispatch board with admin override and reason logging",
+    "Live KPI dashboard with 10 real-time metrics and analytics",
+    "Technician earnings wallet with payout scheduling",
+    "Asset registry per building with compliance vault",
+    "Email notification matrix for all key job and payment events",
+    "Technician Directory with IS 17900 certification tracking and skills matrix",
+    "OEM Partner Portal with warranty job routing and parts sync"
+  ],
+  "category": "enterprise-saas",
+  "tags": [
+    "elevator",
+    "field-service",
+    "india",
+    "saas",
+    "compliance",
+    "job-lifecycle",
+    "rbac",
+    "motoko",
+    "internet-computer",
+    "payments"
+  ],
+  "last_updated": "2026-04-16T11:35:15.971Z"
+}

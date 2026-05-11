@@ -1,0 +1,402 @@
+type Timestamp = int;
+type TechnicianEarnings = 
+ record {
+   available: nat;
+   pending: nat;
+   total: nat;
+ };
+type TechnicianAvailability = 
+ variant {
+   available;
+   offDuty;
+   onJob;
+   onLeave;
+ };
+type Technician = 
+ record {
+   availability: TechnicianAvailability;
+   certificationLevel: CertificationLevel;
+   city: text;
+   earnings: TechnicianEarnings;
+   id: TechId;
+   mobile: text;
+   name: text;
+   orgId: OrgId;
+   "principal": ClientId;
+   rating: nat;
+   skills: vec text;
+ };
+type TechId = nat;
+type SubmitChecklistInput = 
+ record {
+   elevatorId: ElevatorId;
+   items: vec ChecklistItem;
+   jobId: JobId;
+ };
+type Role = 
+ variant {
+   admin;
+   client;
+   technician;
+ };
+type RegisterTechnicianInput = 
+ record {
+   certificationLevel: CertificationLevel;
+   city: text;
+   mobile: text;
+   name: text;
+   orgId: OrgId;
+   skills: vec text;
+ };
+type PayoutSummary = 
+ record {
+   availablePaise: nat;
+   pendingPaise: nat;
+   records: vec PaymentRecord;
+   technicianId: TechId;
+   totalPaise: nat;
+ };
+type PaymentStatus = 
+ variant {
+   captured;
+   failed;
+   paid;
+   pending;
+   refunded;
+ };
+type PaymentRecord = 
+ record {
+   amountInPaise: nat;
+   createdAt: Timestamp;
+   id: PaymentId;
+   jobId: JobId;
+   status: PaymentStatus;
+   stripePaymentId: text;
+   updatedAt: Timestamp;
+ };
+type PaymentId = nat;
+type OrgId = nat;
+type KPIData = 
+ record {
+   activeSLABreaches: nat;
+   avgResponseTimeHours: nat;
+   completedJobsToday: nat;
+   complianceScore: nat;
+   pendingPayouts: nat;
+   revenueToday: nat;
+   technicianUtilization: nat;
+   totalJobsToday: nat;
+ };
+type JobType = 
+ variant {
+   annualMaintenanceContract;
+   breakdown;
+   installation;
+   maintenance;
+   modernization;
+ };
+type JobState = 
+ variant {
+   acknowledged;
+   assigned;
+   closed;
+   completed;
+   enRoute;
+   inProgress;
+   invoiced;
+   onSite;
+   pendingSig;
+   ppeCheck;
+   requested;
+ };
+type JobPriority = 
+ variant {
+   emergency;
+   high;
+   low;
+   medium;
+ };
+type JobId = nat;
+type JobFinancials = 
+ record {
+   cgst: nat;
+   commissionAmount: nat;
+   commissionRate: nat;
+   gstRate: nat;
+   igst: nat;
+   isInterState: bool;
+   jobAmount: nat;
+   platformRevenue: nat;
+   sgst: nat;
+   technicianPayout: nat;
+   totalGST: nat;
+ };
+type Job = 
+ record {
+   assignedAt: opt Timestamp;
+   buildingId: BuildingId;
+   clientId: ClientId;
+   completedAt: opt Timestamp;
+   description: text;
+   elevatorId: ElevatorId;
+   financials: opt JobFinancials;
+   id: JobId;
+   jobType: JobType;
+   orgId: OrgId;
+   priority: JobPriority;
+   requestedAt: Timestamp;
+   state: JobState;
+   technicianId: opt TechId;
+ };
+type EntityType = 
+ variant {
+   amcContract;
+   building;
+   complianceChecklist;
+   elevator;
+   job;
+   paymentRecord;
+   technician;
+ };
+type ElevatorType = 
+ variant {
+   dumbwaiter;
+   escalator;
+   freight;
+   passenger;
+   "service";
+ };
+type ElevatorId = nat;
+type Elevator = 
+ record {
+   buildingId: BuildingId;
+   capacityKg: nat;
+   complianceStatus: ComplianceStatus;
+   elevatorType: ElevatorType;
+   id: ElevatorId;
+   installDate: Timestamp;
+   lastServiceDate: opt Timestamp;
+   manufacturer: text;
+   model: text;
+   serialNumber: text;
+ };
+type CreateJobInput = 
+ record {
+   buildingId: BuildingId;
+   description: text;
+   elevatorId: ElevatorId;
+   isInterState: bool;
+   jobAmount: nat;
+   jobType: JobType;
+   orgId: OrgId;
+   priority: JobPriority;
+ };
+type CreateElevatorInput = 
+ record {
+   buildingId: BuildingId;
+   capacityKg: nat;
+   elevatorType: ElevatorType;
+   installDate: Timestamp;
+   manufacturer: text;
+   model: text;
+   serialNumber: text;
+ };
+type CreateBuildingInput = 
+ record {
+   address: text;
+   buildingType: BuildingType;
+   city: text;
+   name: text;
+   orgId: OrgId;
+   pinCode: text;
+   state: text;
+   totalFloors: nat;
+ };
+type CreateAMCInput = 
+ record {
+   buildingIds: vec BuildingId;
+   coveredElevators: vec ElevatorId;
+   endDate: Timestamp;
+   orgId: OrgId;
+   startDate: Timestamp;
+   valueInPaise: nat;
+ };
+type ContractId = nat;
+type ComplianceStatus = 
+ variant {
+   compliant;
+   expired;
+   nonCompliant;
+   pendingInspection;
+ };
+type ComplianceChecklist = 
+ record {
+   elevatorId: ElevatorId;
+   id: nat;
+   items: vec ChecklistItem;
+   jobId: JobId;
+   passed: bool;
+   submittedAt: Timestamp;
+   submittedBy: ClientId;
+ };
+type ClientId = principal;
+type ChecklistItem = 
+ record {
+   code: text;
+   description: text;
+   notes: opt text;
+   passed: bool;
+ };
+type CertificationLevel = 
+ variant {
+   is17900Advanced;
+   is17900Basic;
+   is17900Expert;
+   none;
+ };
+type BuildingType = 
+ variant {
+   commercial;
+   hospital;
+   hotel;
+   industrial;
+   mixed;
+   residential;
+ };
+type BuildingId = nat;
+type Building = 
+ record {
+   address: text;
+   buildingType: BuildingType;
+   city: text;
+   clientId: ClientId;
+   elevatorCount: nat;
+   id: BuildingId;
+   name: text;
+   orgId: OrgId;
+   pinCode: text;
+   state: text;
+   totalFloors: nat;
+ };
+type AuditLog = 
+ record {
+   action: text;
+   actorId: ClientId;
+   actorRole: Role;
+   entityId: text;
+   entityType: EntityType;
+   id: AuditId;
+   metadata: opt text;
+   newState: opt text;
+   oldState: opt text;
+   reason: opt text;
+   timestamp: Timestamp;
+ };
+type AuditId = nat;
+type ApiResult_9 = 
+ variant {
+   err: text;
+   ok: PaymentRecord;
+ };
+type ApiResult_8 = 
+ variant {
+   err: text;
+   ok: AMCContract;
+ };
+type ApiResult_7 = 
+ variant {
+   err: text;
+   ok: Elevator;
+ };
+type ApiResult_6 = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type ApiResult_5 = 
+ variant {
+   err: text;
+   ok: Building;
+ };
+type ApiResult_4 = 
+ variant {
+   err: text;
+   ok: PayoutSummary;
+ };
+type ApiResult_3 = 
+ variant {
+   err: text;
+   ok: Technician;
+ };
+type ApiResult_2 = 
+ variant {
+   err: text;
+   ok: ComplianceChecklist;
+ };
+type ApiResult_1 = 
+ variant {
+   err: text;
+   ok: Job;
+ };
+type ApiResult = 
+ variant {
+   err: text;
+   ok;
+ };
+type AMCStatus = 
+ variant {
+   active;
+   cancelled;
+   expired;
+   pending;
+ };
+type AMCContract = 
+ record {
+   buildingIds: vec BuildingId;
+   clientId: ClientId;
+   coveredElevators: vec ElevatorId;
+   endDate: Timestamp;
+   id: ContractId;
+   orgId: OrgId;
+   startDate: Timestamp;
+   status: AMCStatus;
+   valueInPaise: nat;
+ };
+service : {
+  adminOverride: (jobId: JobId, targetState: JobState, reason: text) ->
+   (ApiResult_1);
+  /// Assign a role to a principal.
+  /// Self-service for first admin; admin-only thereafter.
+  assignRole: (target: principal, role: Role) -> (ApiResult);
+  assignTechnician: (jobId: JobId, techId: TechId) -> (ApiResult_1);
+  confirmPayment: (stripePaymentId: text) -> (ApiResult_9);
+  createAMCContract: (input: CreateAMCInput) -> (ApiResult_8);
+  createBuilding: (input: CreateBuildingInput) -> (ApiResult_5);
+  createElevator: (input: CreateElevatorInput) -> (ApiResult_7);
+  createJob: (input: CreateJobInput) -> (ApiResult_1);
+  createPaymentIntent: (jobId: JobId, amountInPaise: nat) -> (ApiResult_6);
+  createPayout: (techId: TechId, amountInPaise: nat) -> (ApiResult_6);
+  getAuditLog: (entityId: text, limit: nat, offset: nat) ->
+   (vec AuditLog) query;
+  getBuilding: (id: BuildingId) -> (ApiResult_5) query;
+  getComplianceStatus: (elevatorId: ElevatorId) -> (ApiResult_2) query;
+  getJob: (id: JobId) -> (ApiResult_1) query;
+  getKPIs: () -> (KPIData) query;
+  getPayoutSummary: (techId: TechId) -> (ApiResult_4) query;
+  /// Get the role of a principal.
+  getRole: (target: principal) -> (opt Role) query;
+  getTechnician: (id: TechId) -> (ApiResult_3) query;
+  listAMCContracts: (orgId: opt OrgId) -> (vec AMCContract) query;
+  listBuildings: (orgId: opt OrgId) -> (vec Building) query;
+  listElevators: (buildingId: BuildingId) -> (vec Elevator) query;
+  listJobs: (orgId: opt OrgId, techId: opt TechId) -> (vec Job) query;
+  listPaymentRecords: (jobId: JobId) -> (vec PaymentRecord) query;
+  listTechnicians: (orgId: opt OrgId, city: opt text) ->
+   (vec Technician) query;
+  registerTechnician: (input: RegisterTechnicianInput) -> (ApiResult_3);
+  seedDemoData: () -> (text);
+  setStripeKey: (key: text) -> ();
+  submitComplianceCheck: (input: SubmitChecklistInput) -> (ApiResult_2);
+  updateJobState: (jobId: JobId, newState: JobState) -> (ApiResult_1);
+  validateJobCompliance: (jobId: JobId) -> (ApiResult) query;
+}

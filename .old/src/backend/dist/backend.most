@@ -1,0 +1,283 @@
+// Version: 1.0.0
+type AMCContract__307542410 =
+  {
+    buildingIds : [BuildingId__31169591];
+    clientId : ClientId__724934594;
+    coveredElevators : [ElevatorId__302446061];
+    endDate : Timestamp__301639476;
+    id : ContractId__1012310142;
+    orgId : OrgId__97722794;
+    startDate : Timestamp__301639476;
+    status : AMCStatus__272135964;
+    valueInPaise : Nat
+  };
+type AMCStatus__272135964 = {#active; #cancelled; #expired; #pending};
+type AuditId__344307203 = Nat;
+type AuditLog__204057933 =
+  {
+    action : Text;
+    actorId : ClientId__724934594;
+    actorRole : Role__300349085;
+    entityId : Text;
+    entityType : EntityType__150550;
+    id : AuditId__344307203;
+    metadata : ?Text;
+    newState : ?Text;
+    oldState : ?Text;
+    reason : ?Text;
+    timestamp : Timestamp__301639476
+  };
+type BuildingId__31169591 = Nat;
+type BuildingType__509861335 =
+  {#commercial; #hospital; #hotel; #industrial; #mixed; #residential};
+type Building__301523541 =
+  {
+    address : Text;
+    buildingType : BuildingType__509861335;
+    city : Text;
+    clientId : ClientId__724934594;
+    elevatorCount : Nat;
+    id : BuildingId__31169591;
+    name : Text;
+    orgId : OrgId__97722794;
+    pinCode : Text;
+    state : Text;
+    totalFloors : Nat
+  };
+type CertificationLevel__1072256642 =
+  {#is17900Advanced; #is17900Basic; #is17900Expert; #none};
+type ChecklistItem__784832042 =
+  {code : Text; description : Text; notes : ?Text; passed : Bool};
+type ClientId__724934594 = Principal;
+type ComplianceChecklist__695287242 =
+  {
+    elevatorId : ElevatorId__302446061;
+    id : Nat;
+    items : [ChecklistItem__784832042];
+    jobId : JobId__339598917;
+    passed : Bool;
+    submittedAt : Timestamp__301639476;
+    submittedBy : ClientId__724934594
+  };
+type ComplianceStatus__315885891 =
+  {#compliant; #expired; #nonCompliant; #pendingInspection};
+type ContractId__1012310142 = Nat;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ElevatorId__302446061 = Nat;
+type ElevatorType__470439392 =
+  {#dumbwaiter; #escalator; #freight; #passenger; #service};
+type Elevator__634859692 =
+  {
+    buildingId : BuildingId__31169591;
+    capacityKg : Nat;
+    complianceStatus : ComplianceStatus__315885891;
+    elevatorType : ElevatorType__470439392;
+    id : ElevatorId__302446061;
+    installDate : Timestamp__301639476;
+    lastServiceDate : ?Timestamp__301639476;
+    manufacturer : Text;
+    model : Text;
+    serialNumber : Text
+  };
+type EntityType__150550 =
+  {
+    #amcContract;
+    #building;
+    #complianceChecklist;
+    #elevator;
+    #job;
+    #paymentRecord;
+    #technician
+  };
+type HttpHeader__950506635 = {name : Text; value : Text};
+type HttpMethod__242953931 = {#get; #head; #post};
+type HttpRequest__860563697 =
+  {
+    body : ?Blob;
+    headers : [HttpHeader__950506635];
+    max_response_bytes : ?Nat64;
+    method : HttpMethod__242953931;
+    transform :
+      ?{
+         context : Blob;
+         function :
+           shared query HttpTransformArg__550781768 ->
+             async HttpResponse__164242434
+       };
+    url : Text
+  };
+type HttpResponse__164242434 =
+  {body : Blob; headers : [HttpHeader__950506635]; status : Nat};
+type HttpTransformArg__550781768 =
+  {context : Blob; response : HttpResponse__164242434};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type JobFinancials__523282895 =
+  {
+    cgst : Nat;
+    commissionAmount : Nat;
+    commissionRate : Nat;
+    gstRate : Nat;
+    igst : Nat;
+    isInterState : Bool;
+    jobAmount : Nat;
+    platformRevenue : Nat;
+    sgst : Nat;
+    technicianPayout : Nat;
+    totalGST : Nat
+  };
+type JobId__339598917 = Nat;
+type JobPriority__83202635 = {#emergency; #high; #low; #medium};
+type JobState__57780776 =
+  {
+    #acknowledged;
+    #assigned;
+    #closed;
+    #completed;
+    #enRoute;
+    #inProgress;
+    #invoiced;
+    #onSite;
+    #pendingSig;
+    #ppeCheck;
+    #requested
+  };
+type JobType__229172236 =
+  {
+    #annualMaintenanceContract;
+    #breakdown;
+    #installation;
+    #maintenance;
+    #modernization
+  };
+type Job__848768964 =
+  {
+    assignedAt : ?Timestamp__301639476;
+    buildingId : BuildingId__31169591;
+    clientId : ClientId__724934594;
+    completedAt : ?Timestamp__301639476;
+    description : Text;
+    elevatorId : ElevatorId__302446061;
+    financials : ?JobFinancials__523282895;
+    id : JobId__339598917;
+    jobType : JobType__229172236;
+    orgId : OrgId__97722794;
+    priority : JobPriority__83202635;
+    requestedAt : Timestamp__301639476;
+    state : JobState__57780776;
+    technicianId : ?TechId__472824101
+  };
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OrgId__97722794 = Nat;
+type PaymentId__1028686908 = Nat;
+type PaymentRecord__516306123 =
+  {
+    amountInPaise : Nat;
+    createdAt : Timestamp__301639476;
+    id : PaymentId__1028686908;
+    jobId : JobId__339598917;
+    status : PaymentStatus__810199580;
+    stripePaymentId : Text;
+    updatedAt : Timestamp__301639476
+  };
+type PaymentStatus__810199580 =
+  {#captured; #failed; #paid; #pending; #refunded};
+type Role__300349085 = {#admin; #client; #technician};
+type TechId__472824101 = Nat;
+type TechnicianAvailability__409860063 =
+  {#available; #offDuty; #onJob; #onLeave};
+type TechnicianEarnings__436658736 =
+  {available : Nat; pending : Nat; total : Nat};
+type Technician__797290922 =
+  {
+    availability : TechnicianAvailability__409860063;
+    certificationLevel : CertificationLevel__1072256642;
+    city : Text;
+    earnings : TechnicianEarnings__436658736;
+    id : TechId__472824101;
+    mobile : Text;
+    name : Text;
+    orgId : OrgId__97722794;
+    principal : ClientId__724934594;
+    rating : Nat;
+    skills : [Text]
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable amcStore :
+    {
+      var root :
+        Node__46230540<ContractId__1012310142, AMCContract__307542410>;
+      var size : Nat__490723111
+    };
+  stable auditLog :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AuditLog__204057933]];
+      var elementIndex : Nat__490723111
+    };
+  stable buildingStore :
+    {
+      var root : Node__46230540<BuildingId__31169591, Building__301523541>;
+      var size : Nat__490723111
+    };
+  stable cAuditId : {var value : Nat};
+  stable cBuildingId : {var value : Nat};
+  stable cCheckId : {var value : Nat};
+  stable cContractId : {var value : Nat};
+  stable cElevatorId : {var value : Nat};
+  stable cJobId : {var value : Nat};
+  stable cPaymentId : {var value : Nat};
+  stable cTechId : {var value : Nat};
+  stable checklists :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ComplianceChecklist__695287242]];
+      var elementIndex : Nat__490723111
+    };
+  stable elevatorStore :
+    {
+      var root : Node__46230540<ElevatorId__302446061, Elevator__634859692>;
+      var size : Nat__490723111
+    };
+  stable ic :
+    actor {
+      http_request :
+        shared HttpRequest__860563697 -> async HttpResponse__164242434
+    };
+  stable jobList :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Job__848768964]];
+      var elementIndex : Nat__490723111
+    };
+  stable jobStore :
+    {
+      var root : Node__46230540<JobId__339598917, Job__848768964>;
+      var size : Nat__490723111
+    };
+  stable paymentRecords :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?PaymentRecord__516306123]];
+      var elementIndex : Nat__490723111
+    };
+  stable roles :
+    {
+      var root : Node__46230540<ClientId__724934594, Role__300349085>;
+      var size : Nat__490723111
+    };
+  stable var seeded : Bool;
+  stable stripeBaseUrl : Text;
+  stable var stripeKey : Text;
+  stable techStore :
+    {
+      var root : Node__46230540<TechId__472824101, Technician__797290922>;
+      var size : Nat__490723111
+    }
+};
