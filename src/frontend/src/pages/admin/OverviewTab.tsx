@@ -20,7 +20,7 @@ import {
   Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Area,
   AreaChart,
@@ -640,90 +640,102 @@ export default function OverviewTab() {
   }, []);
 
   // Adapt backend KPIData (bigints) to plain numbers, with live fluctuation
-  const adaptedKPIs = kpiData
-    ? {
-        revenueToday: Number(kpiData.revenueToday) + liveOffset.rev,
-        activeJobs: Math.max(
-          1,
-          Number(kpiData.totalJobsToday) + liveOffset.jobs,
-        ),
-        techUtilization: Math.min(
-          100,
-          Math.max(50, Number(kpiData.technicianUtilization) + liveOffset.util),
-        ),
-        pendingPayouts: Number(kpiData.pendingPayouts),
-        avgResponseTimeMinutes: Number(kpiData.avgResponseTimeHours) * 60,
-        complianceRate: Number(kpiData.complianceScore),
-        safetyPassRate: 99,
-        amcRenewalsDue: 8,
-        avgRating: 4.7,
-        completedToday: Number(kpiData.completedJobsToday),
-      }
-    : {
-        revenueToday: 1842500 + liveOffset.rev,
-        activeJobs: Math.max(1, 47 + liveOffset.jobs),
-        techUtilization: Math.min(100, Math.max(50, 78 + liveOffset.util)),
-        pendingPayouts: 0,
-        avgResponseTimeMinutes: 18,
-        complianceRate: 96,
-        safetyPassRate: 99,
-        amcRenewalsDue: 8,
-        avgRating: 4.7,
-        completedToday: 0,
-      };
+  const adaptedKPIs = useMemo(
+    () =>
+      kpiData
+        ? {
+            revenueToday: Number(kpiData.revenueToday) + liveOffset.rev,
+            activeJobs: Math.max(
+              1,
+              Number(kpiData.totalJobsToday) + liveOffset.jobs,
+            ),
+            techUtilization: Math.min(
+              100,
+              Math.max(
+                50,
+                Number(kpiData.technicianUtilization) + liveOffset.util,
+              ),
+            ),
+            pendingPayouts: Number(kpiData.pendingPayouts),
+            avgResponseTimeMinutes: Number(kpiData.avgResponseTimeHours) * 60,
+            complianceRate: Number(kpiData.complianceScore),
+            safetyPassRate: 99,
+            amcRenewalsDue: 8,
+            avgRating: 4.7,
+            completedToday: Number(kpiData.completedJobsToday),
+          }
+        : {
+            revenueToday: 1842500 + liveOffset.rev,
+            activeJobs: Math.max(1, 47 + liveOffset.jobs),
+            techUtilization: Math.min(100, Math.max(50, 78 + liveOffset.util)),
+            pendingPayouts: 0,
+            avgResponseTimeMinutes: 18,
+            complianceRate: 96,
+            safetyPassRate: 99,
+            amcRenewalsDue: 8,
+            avgRating: 4.7,
+            completedToday: 0,
+          },
+    [kpiData, liveOffset],
+  );
 
-  const kpiCards = buildKPICards(adaptedKPIs);
-  // Normalize backend camelCase jobType to frontend SCREAMING_SNAKE for comparison
-  const BACKEND_TYPE_MAP: Record<string, string> = {
-    breakdown: "STANDARD",
-    maintenance: "STANDARD",
-    annualMaintenanceContract: "AMC",
-    installation: "STANDARD",
-    modernization: "STANDARD",
-    emergency: "EMERGENCY",
-    // Frontend mock types (already uppercase)
-    STANDARD: "STANDARD",
-    EMERGENCY: "EMERGENCY",
-    AMC: "AMC",
-  };
+  const kpiCards = useMemo(() => buildKPICards(adaptedKPIs), [adaptedKPIs]);
 
-  const normalizedJobs =
-    liveJobs && liveJobs.length > 0
+  const normalizedJobs = useMemo(() => {
+    // Normalize backend camelCase jobType to frontend SCREAMING_SNAKE for comparison
+    const BACKEND_TYPE_MAP: Record<string, string> = {
+      breakdown: "STANDARD",
+      maintenance: "STANDARD",
+      annualMaintenanceContract: "AMC",
+      installation: "STANDARD",
+      modernization: "STANDARD",
+      emergency: "EMERGENCY",
+      // Frontend mock types (already uppercase)
+      STANDARD: "STANDARD",
+      EMERGENCY: "EMERGENCY",
+      AMC: "AMC",
+    };
+
+    return liveJobs && liveJobs.length > 0
       ? (liveJobs as unknown as { type: string }[]).map((j) => ({
           ...j,
           type: BACKEND_TYPE_MAP[j.type] ?? j.type,
         }))
       : jobs;
+  }, [liveJobs]);
 
-  const commissionData = [
-    {
-      type: "STANDARD",
-      rate: "15%",
-      jobs:
-        normalizedJobs.filter((j) =>
-          "type" in j ? j.type === JobType.STANDARD : false,
-        ).length || jobs.filter((j) => j.type === JobType.STANDARD).length,
-      color: "#64748b",
-    },
-    {
-      type: "EMERGENCY",
-      rate: "18%",
-      jobs:
-        normalizedJobs.filter((j) =>
-          "type" in j ? j.type === JobType.EMERGENCY : false,
-        ).length || jobs.filter((j) => j.type === JobType.EMERGENCY).length,
-      color: "#ef4444",
-    },
-    {
-      type: "AMC",
-      rate: "12%",
-      jobs:
-        normalizedJobs.filter((j) =>
-          "type" in j ? j.type === JobType.AMC : false,
-        ).length || jobs.filter((j) => j.type === JobType.AMC).length,
-      color: "#f59e0b",
-    },
-  ];
+  const commissionData = useMemo(
+    () => [
+      {
+        type: "STANDARD",
+        rate: "15%",
+        jobs:
+          normalizedJobs.filter((j) =>
+            "type" in j ? j.type === JobType.STANDARD : false,
+          ).length || jobs.filter((j) => j.type === JobType.STANDARD).length,
+        color: "#64748b",
+      },
+      {
+        type: "EMERGENCY",
+        rate: "18%",
+        jobs:
+          normalizedJobs.filter((j) =>
+            "type" in j ? j.type === JobType.EMERGENCY : false,
+          ).length || jobs.filter((j) => j.type === JobType.EMERGENCY).length,
+        color: "#ef4444",
+      },
+      {
+        type: "AMC",
+        rate: "12%",
+        jobs:
+          normalizedJobs.filter((j) =>
+            "type" in j ? j.type === JobType.AMC : false,
+          ).length || jobs.filter((j) => j.type === JobType.AMC).length,
+        color: "#f59e0b",
+      },
+    ],
+    [normalizedJobs],
+  );
 
   return (
     <div className="space-y-4" data-ocid="admin.overview_tab">
