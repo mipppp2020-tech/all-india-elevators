@@ -15,7 +15,7 @@ import type { Job, JobState } from "@/types";
 import { JOB_STATE_ORDER, JobType } from "@/types";
 import { Filter, MoreHorizontal, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { KANBAN_COLUMNS } from "./adminShared";
 
 // ─── Normalize backend camelCase state to frontend SCREAMING_SNAKE ───────────
@@ -356,7 +356,7 @@ interface KanbanCardProps {
   isAnimatingIn: boolean;
 }
 
-function KanbanCard({
+const KanbanCard = memo(function KanbanCard({
   job,
   onViewJob,
   colState,
@@ -515,7 +515,7 @@ function KanbanCard({
       )}
     </motion.div>
   );
-}
+});
 
 // ─── Kanban column ────────────────────────────────────────────────────────────
 
@@ -534,7 +534,7 @@ interface KanbanColumnProps {
   animatingInIds: Set<string>;
 }
 
-function KanbanColumn({
+const KanbanColumn = memo(function KanbanColumn({
   col,
   colJobs,
   onViewJob,
@@ -616,7 +616,7 @@ function KanbanColumn({
       </div>
     </div>
   );
-}
+});
 
 // ─── Extended job type for override metadata ──────────────────────────────────
 
