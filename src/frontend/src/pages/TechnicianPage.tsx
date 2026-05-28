@@ -34,7 +34,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { JobState } from "../backend";
 import {
   useJobs,
@@ -806,6 +806,48 @@ export default function TechnicianPage() {
     ? Number(payoutData.availablePaise) / 100
     : null;
 
+  const jobCounts = useMemo(() => {
+    if (!jobsData) {
+      return {
+        new: NEW_JOBS.length,
+        active: ACTIVE_JOBS.length,
+        completed: 47,
+      };
+    }
+
+    let newCount = 0;
+    let activeCount = 0;
+    let completedCount = 0;
+
+    const activeStates = [
+      "assigned",
+      "acknowledged",
+      "enRoute",
+      "onSite",
+      "ppeCheck",
+      "inProgress",
+      "pendingSig",
+      "invoiced",
+    ];
+
+    for (const j of jobsData) {
+      const stateStr = j.state as unknown as string;
+      if (stateStr === "requested") {
+        newCount++;
+      } else if (stateStr === "completed" || stateStr === "closed") {
+        completedCount++;
+      } else if (activeStates.includes(stateStr)) {
+        activeCount++;
+      }
+    }
+
+    return {
+      new: newCount,
+      active: activeCount,
+      completed: completedCount,
+    };
+  }, [jobsData]);
+
   // Live online/offline from navigator
   const [isOnline, setIsOnline] = useState(() =>
     typeof navigator !== "undefined" ? navigator.onLine : true,
@@ -1139,40 +1181,17 @@ export default function TechnicianPage() {
                 {
                   key: "new" as JobSubTab,
                   label: "New",
-                  count: jobsData
-                    ? jobsData.filter(
-                        (j) => j.state === ("requested" as unknown as JobState),
-                      ).length
-                    : NEW_JOBS.length,
+                  count: jobCounts.new,
                 },
                 {
                   key: "active" as JobSubTab,
                   label: "Active",
-                  count: jobsData
-                    ? jobsData.filter((j) =>
-                        [
-                          "assigned",
-                          "acknowledged",
-                          "enRoute",
-                          "onSite",
-                          "ppeCheck",
-                          "inProgress",
-                          "pendingSig",
-                          "invoiced",
-                        ].includes(j.state as unknown as string),
-                      ).length
-                    : ACTIVE_JOBS.length,
+                  count: jobCounts.active,
                 },
                 {
                   key: "completed" as JobSubTab,
                   label: "Completed",
-                  count: jobsData
-                    ? jobsData.filter(
-                        (j) =>
-                          j.state === ("completed" as unknown as JobState) ||
-                          j.state === ("closed" as unknown as JobState),
-                      ).length
-                    : 47,
+                  count: jobCounts.completed,
                 },
               ].map((t) => (
                 <button
