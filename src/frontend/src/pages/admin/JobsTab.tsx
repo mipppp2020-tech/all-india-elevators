@@ -33,7 +33,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Cell,
   Pie,
@@ -978,21 +978,23 @@ export default function JobsTab({
     onViewJob(j);
   };
 
-  const filtered = jobs.filter((j) => {
-    const q = search.toLowerCase();
-    const matchSearch =
-      !q ||
-      j.jobNumber.toLowerCase().includes(q) ||
-      j.buildingName.toLowerCase().includes(q) ||
-      (j.technicianName ?? "").toLowerCase().includes(q) ||
-      (techNameMap.get(String(j.technicianId)) ?? "").toLowerCase().includes(q);
-    const matchStatus = statusFilter === "ALL" || j.state === statusFilter;
-    const matchType = typeFilter === "ALL" || j.type === typeFilter;
-    const matchPriority =
-      priorityFilter === "ALL" || j.priority === priorityFilter;
-    const matchGst = gstFilter === "ALL" || j.financials?.gstType === gstFilter;
-    return matchSearch && matchStatus && matchType && matchPriority && matchGst;
-  });
+  const filtered = useMemo(() => {
+    return jobs.filter((j) => {
+      const q = search.toLowerCase();
+      const matchSearch =
+        !q ||
+        j.jobNumber.toLowerCase().includes(q) ||
+        j.buildingName.toLowerCase().includes(q) ||
+        (j.technicianName ?? "").toLowerCase().includes(q) ||
+        (techNameMap.get(String(j.technicianId)) ?? "").toLowerCase().includes(q);
+      const matchStatus = statusFilter === "ALL" || j.state === statusFilter;
+      const matchType = typeFilter === "ALL" || j.type === typeFilter;
+      const matchPriority =
+        priorityFilter === "ALL" || j.priority === priorityFilter;
+      const matchGst = gstFilter === "ALL" || j.financials?.gstType === gstFilter;
+      return matchSearch && matchStatus && matchType && matchPriority && matchGst;
+    });
+  }, [jobs, search, statusFilter, typeFilter, priorityFilter, gstFilter, techNameMap]);
 
   const total = filtered.length;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
