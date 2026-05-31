@@ -33,7 +33,7 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Cell,
   Pie,
@@ -955,53 +955,76 @@ export default function JobsTab({
   const { data: liveTechnicians } = useTechnicians();
 
   // Build tech name map
-  const techNameMap = new Map<string, string>();
-  const techSource =
-    liveTechnicians && liveTechnicians.length > 0
-      ? liveTechnicians
-      : mockTechnicians;
-  for (const t of techSource) {
-    techNameMap.set(String(t.id), t.name);
-  }
+  const techNameMap = useMemo(() => {
+    const map = new Map<string, string>();
+    const techSource =
+      liveTechnicians && liveTechnicians.length > 0
+        ? liveTechnicians
+        : mockTechnicians;
+    for (const t of techSource) {
+      map.set(String(t.id), t.name);
+    }
+    return map;
+  }, [liveTechnicians]);
 
   // Use live jobs when available, fall back to mock — ALWAYS show mock data immediately
   // (never show blank: mockJobs is the guaranteed baseline)
-  const jobs = (
-    liveJobs && liveJobs.length > 0 ? (liveJobs as unknown as Job[]) : mockJobs
-  ).map((j) => ({
-    ...j,
-    state: normalizeJobState(j.state) as typeof j.state,
-  }));
+  const jobs = useMemo(() => {
+    return (
+      liveJobs && liveJobs.length > 0
+        ? (liveJobs as unknown as Job[])
+        : mockJobs
+    ).map((j) => ({
+      ...j,
+      state: normalizeJobState(j.state) as typeof j.state,
+    }));
+  }, [liveJobs]);
 
   const handleViewJob = (j: Job) => {
     setSelectedJob(j);
     onViewJob(j);
   };
 
-  const filtered = jobs.filter((j) => {
-    const q = search.toLowerCase();
-    const matchSearch =
-      !q ||
-      j.jobNumber.toLowerCase().includes(q) ||
-      j.buildingName.toLowerCase().includes(q) ||
-      (j.technicianName ?? "").toLowerCase().includes(q) ||
-      (techNameMap.get(String(j.technicianId)) ?? "").toLowerCase().includes(q);
-    const matchStatus = statusFilter === "ALL" || j.state === statusFilter;
-    const matchType = typeFilter === "ALL" || j.type === typeFilter;
-    const matchPriority =
-      priorityFilter === "ALL" || j.priority === priorityFilter;
-    const matchGst = gstFilter === "ALL" || j.financials?.gstType === gstFilter;
-    return matchSearch && matchStatus && matchType && matchPriority && matchGst;
-  });
+  const filtered = useMemo(() => {
+    return jobs.filter((j) => {
+      const q = search.toLowerCase();
+      const matchSearch =
+        !q ||
+        j.jobNumber.toLowerCase().includes(q) ||
+        j.buildingName.toLowerCase().includes(q) ||
+        (j.technicianName ?? "").toLowerCase().includes(q) ||
+        (techNameMap.get(String(j.technicianId)) ?? "")
+          .toLowerCase()
+          .includes(q);
+      const matchStatus = statusFilter === "ALL" || j.state === statusFilter;
+      const matchType = typeFilter === "ALL" || j.type === typeFilter;
+      const matchPriority =
+        priorityFilter === "ALL" || j.priority === priorityFilter;
+      const matchGst =
+        gstFilter === "ALL" || j.financials?.gstType === gstFilter;
+      return (
+        matchSearch && matchStatus && matchType && matchPriority && matchGst
+      );
+    });
+  }, [
+    jobs,
+    search,
+    statusFilter,
+    typeFilter,
+    priorityFilter,
+    gstFilter,
+    techNameMap,
+  ]);
 
   const total = filtered.length;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
-  const paged = filtered.slice(
-    safePage * PAGE_SIZE,
-    (safePage + 1) * PAGE_SIZE,
-  );
-  const uniqueStates = Array.from(new Set(jobs.map((j) => j.state)));
+  const paged = useMemo(() => {
+    return filtered.slice(safePage * PAGE_SIZE, (safePage + 1) * PAGE_SIZE);
+  }, [filtered, safePage]);
+  const uniqueStates = useMemo(() => {
+    return Array.from(new Set(jobs.map((j) => j.state)));
+  }, [jobs]);
 
   const toggleAll = () => {
     if (selected.size === paged.length) setSelected(new Set());

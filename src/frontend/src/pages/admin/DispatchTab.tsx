@@ -683,25 +683,29 @@ export default function DispatchTab({
   // Track newly placed cards for enter animation
   const [animatingInIds, setAnimatingInIds] = useState<Set<string>>(new Set());
 
-  const filteredJobs = boardJobs.filter((j) => {
-    const matchPriority =
-      priorityFilter === "ALL" || j.priority === priorityFilter;
-    const matchType = typeFilter === "ALL" || j.type === typeFilter;
-    const matchBuilding =
-      !buildingFilter ||
-      j.buildingName.toLowerCase().includes(buildingFilter.toLowerCase());
-    const matchTech =
-      techFilter === "ALL" ||
-      (j.technicianName ?? "").toLowerCase().includes(techFilter.toLowerCase());
-    return matchPriority && matchType && matchBuilding && matchTech;
-  });
+  const filteredJobs = useMemo(() => {
+    return boardJobs.filter((j) => {
+      const matchPriority =
+        priorityFilter === "ALL" || j.priority === priorityFilter;
+      const matchType = typeFilter === "ALL" || j.type === typeFilter;
+      const matchBuilding =
+        !buildingFilter ||
+        j.buildingName.toLowerCase().includes(buildingFilter.toLowerCase());
+      const matchTech =
+        techFilter === "ALL" ||
+        (j.technicianName ?? "")
+          .toLowerCase()
+          .includes(techFilter.toLowerCase());
+      return matchPriority && matchType && matchBuilding && matchTech;
+    });
+  }, [boardJobs, priorityFilter, typeFilter, buildingFilter, techFilter]);
 
-  const emergencyCount = filteredJobs.filter(
-    (j) => j.type === JobType.EMERGENCY,
-  ).length;
-  const criticalCount = filteredJobs.filter(
-    (j) => j.priority === "CRITICAL",
-  ).length;
+  const emergencyCount = useMemo(() => {
+    return filteredJobs.filter((j) => j.type === JobType.EMERGENCY).length;
+  }, [filteredJobs]);
+  const criticalCount = useMemo(() => {
+    return filteredJobs.filter((j) => j.priority === "CRITICAL").length;
+  }, [filteredJobs]);
 
   // ── Drag handlers ──────────────────────────────────────────────────────────
 
