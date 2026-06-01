@@ -1,0 +1,3 @@
+## 2026-06-01 - Replace O(n²) nested loop with O(n) hash map lookup in enrichTechnicians
+**Learning:** The `enrichTechnicians` function was iterating over the entire `jobs` array multiple times for each technician to calculate earnings, last job date, and recent jobs. This resulted in an O(N * M) time complexity where N is technicians and M is total jobs. Grouping jobs by technician ID in a Map first reduces the overall time complexity to O(N + M).
+**Action:** When deriving aggregate statistics from a large flat list of related entities (e.g. jobs per technician), always pre-group the entities by their foreign key into a Map/Dictionary to turn O(N) linear scans into O(1) lookups.
