@@ -122,6 +122,19 @@ function adaptBackendTechnician(bt: BackendTechnician): Technician {
 const NOW = new Date("2026-04-15T00:00:00Z");
 const YEAR_START = new Date("2026-01-01T00:00:00Z");
 
+// ⚡ Bolt Performance Optimization:
+// Grouping jobs by technicianId up-front in O(m) time into a Map.
+// This prevents O(n * m) nested iterations when getting technician stats (earnings, last job, recent jobs),
+// effectively turning O(n²) bottlenecks into O(n + m) linear operations.
+const jobsByTechnician = jobs.reduce((acc, job) => {
+  if (job.technicianId) {
+    const list = acc.get(job.technicianId) || [];
+    list.push(job);
+    acc.set(job.technicianId, list);
+  }
+  return acc;
+}, new Map<string, Job[]>());
+
 function getCertStatus(expiry: string): CertStatus {
   const exp = new Date(expiry);
   const daysLeft = Math.floor(
@@ -140,19 +153,14 @@ function getCertLevel(tech: Technician): "Level 1" | "Level 2" | "Level 3" {
 }
 
 function getEarningsYTD(techId: string): number {
-  return jobs
-    .filter(
-      (j) =>
-        j.technicianId === techId &&
-        j.completedAt &&
-        new Date(j.completedAt) >= YEAR_START,
-    )
+  return (jobsByTechnician.get(techId) || [])
+    .filter((j) => j.completedAt && new Date(j.completedAt) >= YEAR_START)
     .reduce((sum, j) => sum + j.financials.technicianPayout, 0);
 }
 
 function getLastJobDate(techId: string): string | null {
-  const techJobsSorted = jobs
-    .filter((j) => j.technicianId === techId && j.completedAt)
+  const techJobsSorted = (jobsByTechnician.get(techId) || [])
+    .filter((j) => j.completedAt)
     .sort(
       (a, b) =>
         new Date(b.completedAt!).getTime() - new Date(a.completedAt!).getTime(),
@@ -161,8 +169,7 @@ function getLastJobDate(techId: string): string | null {
 }
 
 function getLastTenJobs(techId: string): Job[] {
-  return jobs
-    .filter((j) => j.technicianId === techId)
+  return [...(jobsByTechnician.get(techId) || [])]
     .sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
