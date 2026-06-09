@@ -350,24 +350,52 @@ export default function AnalyticsTab() {
       Dec: new Date("2025-12-01"),
     };
 
-    return MONTHS.map((month) => {
-      const row: Record<string, number | string> = { month };
-      for (const [bid, { name }] of topBuildings) {
+    // Initialize the result array with 0 for all top buildings
+    const result = MONTHS.map((month) => {
+      const row: Record<string, number | string | string[]> = { month };
+      for (const [, { name }] of topBuildings) {
         row[name] = 0;
-        for (const j of filteredJobs) {
-          if (!COMPLETED_STATES.includes(j.state)) continue;
-          if (j.buildingId !== bid) continue;
-          const d = new Date(j.completedAt ?? j.createdAt);
-          const ms = MONTH_STARTS[month];
-          const next = new Date(ms);
-          next.setMonth(next.getMonth() + 1);
-          if (d >= ms && d < next) {
-            (row[name] as number) += Math.round(j.financials.commissionAmount);
-          }
+      }
+      row._buildings = topBuildings.map(([, b]) => b.name);
+      return row;
+    });
+
+    // Create a fast lookup for top building names by id
+    const topBuildingNamesById = new Map<string, string>();
+    for (const [bid, { name }] of topBuildings) {
+      topBuildingNamesById.set(bid, name);
+    }
+
+    // ⚡ Bolt: [performance improvement]
+    // What: Replaced nested O(M*B*N) loop with a single O(N) pass over filteredJobs.
+    // Why: The previous implementation looped over all filteredJobs for every month and every building, which scales poorly as the number of jobs grows.
+    // Impact: Reduces time complexity significantly for large datasets, preventing UI freeze on re-renders.
+    // Measurement: React Profiler should show reduced render time for AnalyticsTab when changing filters.
+    for (const j of filteredJobs) {
+      if (!COMPLETED_STATES.includes(j.state)) continue;
+
+      const buildingName = topBuildingNamesById.get(j.buildingId);
+      if (!buildingName) continue;
+
+      const d = new Date(j.completedAt ?? j.createdAt);
+
+      // Find which month bucket this job falls into
+      for (let i = 0; i < MONTHS.length; i++) {
+        const month = MONTHS[i];
+        const ms = MONTH_STARTS[month];
+        const next = new Date(ms);
+        next.setMonth(next.getMonth() + 1);
+
+        if (d >= ms && d < next) {
+          (result[i][buildingName] as number) += Math.round(
+            j.financials.commissionAmount,
+          );
+          break; // A job belongs to exactly one month
         }
       }
-      return { ...row, _buildings: topBuildings.map(([, b]) => b.name) };
-    });
+    }
+
+    return result;
   }, [filteredJobs]);
 
   const topBuildingNames = useMemo(() => {
