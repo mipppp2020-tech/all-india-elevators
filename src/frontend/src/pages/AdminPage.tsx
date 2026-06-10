@@ -18,7 +18,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import AnalyticsTab from "./admin/AnalyticsTab";
 import DispatchTab from "./admin/DispatchTab";
 import JobsTab from "./admin/JobsTab";
@@ -57,9 +57,10 @@ export default function AdminPage() {
   const [now] = useState(new Date());
 
   // Jobs tab needs a view job handler (just opens job detail within JobsTab)
-  const handleViewJob = (_j: Job) => {
+  // ⚡ Bolt: Memoize handler to preserve reference equality for memoized children components
+  const handleViewJob = useCallback((_j: Job) => {
     // handled within JobsTab itself
-  };
+  }, []);
 
   return (
     <div className="relative min-h-full bg-background">
