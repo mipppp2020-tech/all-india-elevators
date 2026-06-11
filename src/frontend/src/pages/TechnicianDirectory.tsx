@@ -139,20 +139,15 @@ function getCertLevel(tech: Technician): "Level 1" | "Level 2" | "Level 3" {
   return "Level 1";
 }
 
-function getEarningsYTD(techId: string): number {
-  return jobs
-    .filter(
-      (j) =>
-        j.technicianId === techId &&
-        j.completedAt &&
-        new Date(j.completedAt) >= YEAR_START,
-    )
+function getEarningsYTD(techJobs: Job[]): number {
+  return techJobs
+    .filter((j) => j.completedAt && new Date(j.completedAt) >= YEAR_START)
     .reduce((sum, j) => sum + j.financials.technicianPayout, 0);
 }
 
-function getLastJobDate(techId: string): string | null {
-  const techJobsSorted = jobs
-    .filter((j) => j.technicianId === techId && j.completedAt)
+function getLastJobDate(techJobs: Job[]): string | null {
+  const techJobsSorted = techJobs
+    .filter((j) => j.completedAt)
     .sort(
       (a, b) =>
         new Date(b.completedAt!).getTime() - new Date(a.completedAt!).getTime(),
@@ -160,9 +155,8 @@ function getLastJobDate(techId: string): string | null {
   return techJobsSorted[0]?.completedAt ?? null;
 }
 
-function getLastTenJobs(techId: string): Job[] {
-  return jobs
-    .filter((j) => j.technicianId === techId)
+function getLastTenJobs(techJobs: Job[]): Job[] {
+  return techJobs
     .sort(
       (a, b) =>
         new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
@@ -238,14 +232,32 @@ function getSkillLastUsed(skill: string, techJobs: Job[]): string {
 // ─── Enrich a technician list ─────────────────────────────────────────────────
 
 function enrichTechnicians(list: Technician[]): EnrichedTechnician[] {
+  // ⚡ Bolt [performance improvement]: Optimize O(n*m) complexity to O(n+m)
+  // Group all jobs by technicianId once to avoid filtering the global `jobs` array
+  // repeatedly inside getEarningsYTD, getLastJobDate, and getLastTenJobs.
+  const jobsByTech = new Map<string, Job[]>();
+  for (const job of jobs) {
+    if (!job.technicianId) continue;
+    const techJobs = jobsByTech.get(job.technicianId);
+    if (techJobs) {
+      techJobs.push(job);
+    } else {
+      jobsByTech.set(job.technicianId, [job]);
+    }
+  }
+
   return list.map((t) => {
-    const techJobs = getLastTenJobs(t.id);
+    // Make a copy of the slice because getLastTenJobs sorts in place and we
+    // don't want to mutate the array before getEarningsYTD and getLastJobDate run.
+    const allTechJobs = jobsByTech.get(t.id) || [];
+    const techJobs = getLastTenJobs([...allTechJobs]);
+
     return {
       ...t,
       certStatus: getCertStatus(t.certExpiry),
       certLevel: getCertLevel(t),
-      earningsYTD: getEarningsYTD(t.id) || t.earningsMonth,
-      lastJobDate: getLastJobDate(t.id),
+      earningsYTD: getEarningsYTD(allTechJobs) || t.earningsMonth,
+      lastJobDate: getLastJobDate(allTechJobs),
       techJobs,
     };
   });

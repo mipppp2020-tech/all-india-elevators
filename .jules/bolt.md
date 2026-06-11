@@ -1,0 +1,3 @@
+## 2025-02-15 - [O(n*m) Array Filtering in Derived Data Generation]
+**Learning:** Using multiple `.filter()` passes over a global array inside a `.map()` block across a list of entities leads to O(n*m) complexity. In `TechnicianDirectory.tsx`, `enrichTechnicians` was mapping over `Technician[]` and for each technician, scanning the global `jobs` array three times.
+**Action:** When enriching a list of entities with relational data, group the relational data by the foreign key into a `Map` in a single O(m) pass first. Then, perform O(1) dictionary lookups inside the O(n) loop, yielding O(n + m) overall complexity.
