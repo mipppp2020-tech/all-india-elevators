@@ -1,0 +1,146 @@
+/*
+ * AIEC design tokens — primitives.
+ * Theme-independent scale: space, radius, touch target, motion, base type.
+ * Source: context/feature-specs/01-design-tokens-and-themes.md,
+ *         context/ui-context.md, 02_AIEC_Design_System.md §§1-4.
+ *
+ * Rule this file exists to enforce: no screen or component may write a raw
+ * px/dp/ms/rem literal — every such value resolves through one of these
+ * custom properties. See scripts/check-token-literals.mjs.
+ */
+
+:root {
+  /* ---- Space — 4px base unit, DS §3.1 --------------------------------- */
+  --aiec-space-4: 0.25rem;
+  --aiec-space-8: 0.5rem;
+  --aiec-space-12: 0.75rem;
+  --aiec-space-16: 1rem;
+  --aiec-space-24: 1.5rem;
+  --aiec-space-32: 2rem;
+  --aiec-space-48: 3rem;
+  --aiec-space-64: 4rem;
+
+  /* ---- Safe / edge dead-zone — stricter of PRD §7 (8px) and DS §3.2 ---- */
+  /* (16px), per decision-log.md "stricter of PRD 8px / DS 16px applies". */
+  --aiec-safe-edge: 1rem; /* 16px */
+  --aiec-safe-edge-bottom: 1.5rem; /* 24px, gesture-bar edge */
+
+  /* ---- Radius — DS §3.5 ------------------------------------------------ */
+  --aiec-radius-input: 0.25rem; /* 4px */
+  --aiec-radius-card: 0.5rem; /* 8px */
+  --aiec-radius-sheet: 1rem; /* 16px */
+  --aiec-radius-full: 9999px; /* pills, shutter */
+
+  /* ---- Touch targets — DS §3.3 ------------------------------------------ */
+  --aiec-target-floor: 3rem; /* 48dp universal floor */
+  --aiec-target-sunlight-primary: 4.5rem; /* 72dp */
+  --aiec-target-slate-evidence: 4rem; /* 64dp — any Slate control in the evidence path */
+  --aiec-target-slate-shutter: 4.5rem; /* 72dp */
+  --aiec-target-sos: 4rem; /* 64dp, permanent, thumb zone */
+  --aiec-target-command-desktop: 2rem; /* 32dp, with keyboard equivalent */
+  --aiec-target-gap-field: 0.75rem; /* 12dp minimum between adjacent field targets */
+
+  /* ---- Type scale — non-field themes (Command / Executive / Premium) -- */
+  /* DS §1.2. Field themes (Sunlight, Slate) override below. rem @ 16px root. */
+  --aiec-type-display-size: 2.5rem; /* 40 */
+  --aiec-type-display-line: 2.75rem; /* 44 */
+  --aiec-type-title-l-size: 1.75rem; /* 28 */
+  --aiec-type-title-l-line: 2.125rem; /* 34 */
+  --aiec-type-title-size: 1.375rem; /* 22 */
+  --aiec-type-title-line: 1.75rem; /* 28 */
+  --aiec-type-body-l-size: 1.0625rem; /* 17 */
+  --aiec-type-body-l-line: 1.625rem; /* 26 */
+  --aiec-type-body-size: 0.9375rem; /* 15 */
+  --aiec-type-body-line: 1.375rem; /* 22 */
+  --aiec-type-caption-size: 0.8125rem; /* 13 */
+  --aiec-type-caption-line: 1.125rem; /* 18 */
+  /* `micro` exists only outside field themes — DS §1.2, ui-context.md. */
+  --aiec-type-micro-size: 0.6875rem; /* 11 */
+  --aiec-type-micro-line: 1rem; /* 16 */
+
+  /* ---- Motion — seven categories, DS §4 -------------------------------- */
+  --aiec-motion-micro: 90ms;
+  --aiec-motion-transition: 240ms;
+  --aiec-motion-progress: 420ms;
+  --aiec-motion-reward: 700ms;
+  --aiec-motion-alert-in: 160ms;
+  --aiec-motion-spatial: 600ms;
+  --aiec-motion-confirmation-min: 900ms;
+  --aiec-motion-confirmation-max: 1400ms;
+}
+
+/*
+ * Field type scale — Sunlight, Slate. Shifted up per Law 7 (22pt field
+ * minimum). `micro` is deliberately NOT redefined here: it is banned in
+ * field themes and must not be referenced from field-theme surfaces.
+ */
+[data-aiec-theme="sunlight"],
+[data-aiec-theme="slate"] {
+  --aiec-type-body-l-size: 1.375rem; /* 22 */
+  --aiec-type-body-l-line: 2rem; /* 32 */
+  --aiec-type-body-size: 1.25rem; /* 20 */
+  --aiec-type-body-line: 1.875rem; /* 30 */
+  --aiec-type-caption-size: 1.0625rem; /* 17 */
+  --aiec-type-caption-line: 1.5rem; /* 24 */
+  --aiec-type-title-l-size: 2rem; /* 32 */
+  --aiec-type-title-l-line: 2.5rem; /* 40 */
+  --aiec-type-title-size: 1.625rem; /* 26 */
+  --aiec-type-title-line: 2.125rem; /* 34 */
+}
+
+/*
+ * Devanagari line-height boost — +2px above the Latin value at every step,
+ * DS §1.2. Keyed off an explicit data attribute the language switcher sets,
+ * not `lang`, so it composes with the theme attribute above regardless of
+ * document-level lang handling.
+ */
+[data-aiec-lang="hi"],
+[data-aiec-lang="mr"] {
+  --aiec-type-display-line: calc(2.75rem + 2px);
+  --aiec-type-title-l-line: calc(2.125rem + 2px);
+  --aiec-type-title-line: calc(1.75rem + 2px);
+  --aiec-type-body-l-line: calc(1.625rem + 2px);
+  --aiec-type-body-line: calc(1.375rem + 2px);
+  --aiec-type-caption-line: calc(1.125rem + 2px);
+}
+
+[data-aiec-theme="sunlight"][data-aiec-lang="hi"],
+[data-aiec-theme="sunlight"][data-aiec-lang="mr"],
+[data-aiec-theme="slate"][data-aiec-lang="hi"],
+[data-aiec-theme="slate"][data-aiec-lang="mr"] {
+  --aiec-type-title-l-line: calc(2.5rem + 2px);
+  --aiec-type-title-line: calc(2.125rem + 2px);
+  --aiec-type-body-l-line: calc(2rem + 2px);
+  --aiec-type-body-line: calc(1.875rem + 2px);
+  --aiec-type-caption-line: calc(1.5rem + 2px);
+}
+
+/*
+ * Reduced-motion twins — DS §4.2: a parallel experience, not a degraded
+ * one. Every category collapses to nearly-instant; the haptic (handled in
+ * JS, see theme-provider.tsx) still fires. Applies to the OS preference and
+ * to the explicit in-app override alike.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --aiec-motion-micro: 1ms;
+    --aiec-motion-transition: 1ms;
+    --aiec-motion-progress: 1ms;
+    --aiec-motion-reward: 1ms;
+    --aiec-motion-alert-in: 1ms;
+    --aiec-motion-spatial: 1ms;
+    --aiec-motion-confirmation-min: 1ms;
+    --aiec-motion-confirmation-max: 1ms;
+  }
+}
+
+[data-aiec-motion="reduced"] {
+  --aiec-motion-micro: 1ms;
+  --aiec-motion-transition: 1ms;
+  --aiec-motion-progress: 1ms;
+  --aiec-motion-reward: 1ms;
+  --aiec-motion-alert-in: 1ms;
+  --aiec-motion-spatial: 1ms;
+  --aiec-motion-confirmation-min: 1ms;
+  --aiec-motion-confirmation-max: 1ms;
+}

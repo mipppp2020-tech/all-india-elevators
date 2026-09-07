@@ -1,0 +1,83 @@
+/*
+ * AIEC lifecycle ramp — theme-independent, global (Law 2).
+ * Source: 02_AIEC_Design_System.md §2.1, context/ui-context.md.
+ *
+ * Eight states. Resolves against surface polarity (light/dark), never
+ * against role theme — a Command admin and a Sunlight rider looking at the
+ * same pin see the same two calibrations of the same meaning.
+ *
+ * Colour alone never carries state: each state's mandatory shape lives in
+ * lifecycle.ts as the single source other code reads from, so a map/legend
+ * component cannot render a colour without also being handed its shape.
+ */
+
+:root {
+  /* Dark surface is the default calibration — dashboards are dark-mode
+     exclusive per DESIGN.md; light is the accessibility-fallback override. */
+  --aiec-lifecycle-new-dark: #767e88;
+  --aiec-lifecycle-sales-dark: #5296f5;
+  --aiec-lifecycle-won-dark: #a481ef;
+  --aiec-lifecycle-transit-dark: #f0a32b;
+  --aiec-lifecycle-installing-dark: #d9b93c;
+  --aiec-lifecycle-complete-dark: #2fa36b;
+  --aiec-lifecycle-blocked-dark: #f2564a;
+  --aiec-lifecycle-lost-dark: #0b0d0f;
+
+  --aiec-lifecycle-new-light: #8a9099;
+  --aiec-lifecycle-sales-light: #1f6feb;
+  --aiec-lifecycle-won-light: #7847d4;
+  --aiec-lifecycle-transit-light: #d97b00;
+  --aiec-lifecycle-installing-light: #a88300;
+  --aiec-lifecycle-complete-light: #12805a;
+  --aiec-lifecycle-blocked-light: #c42b1c;
+  --aiec-lifecycle-lost-light: #1c1f23;
+
+  /* Active calibration — flips with surface polarity, not with role theme. */
+  --aiec-lifecycle-new: var(--aiec-lifecycle-new-dark);
+  --aiec-lifecycle-sales: var(--aiec-lifecycle-sales-dark);
+  --aiec-lifecycle-won: var(--aiec-lifecycle-won-dark);
+  --aiec-lifecycle-transit: var(--aiec-lifecycle-transit-dark);
+  --aiec-lifecycle-installing: var(--aiec-lifecycle-installing-dark);
+  --aiec-lifecycle-complete: var(--aiec-lifecycle-complete-dark);
+  --aiec-lifecycle-blocked: var(--aiec-lifecycle-blocked-dark);
+  --aiec-lifecycle-lost: var(--aiec-lifecycle-lost-dark);
+
+  /* Lost/cancelled on a dark surface also carries a 1px outline — DS §2.1. */
+  --aiec-lifecycle-lost-outline: 1px solid var(--aiec-lifecycle-lost-light);
+}
+
+[data-aiec-surface="light"] {
+  --aiec-lifecycle-new: var(--aiec-lifecycle-new-light);
+  --aiec-lifecycle-sales: var(--aiec-lifecycle-sales-light);
+  --aiec-lifecycle-won: var(--aiec-lifecycle-won-light);
+  --aiec-lifecycle-transit: var(--aiec-lifecycle-transit-light);
+  --aiec-lifecycle-installing: var(--aiec-lifecycle-installing-light);
+  --aiec-lifecycle-complete: var(--aiec-lifecycle-complete-light);
+  --aiec-lifecycle-blocked: var(--aiec-lifecycle-blocked-light);
+  --aiec-lifecycle-lost: var(--aiec-lifecycle-lost-light);
+  --aiec-lifecycle-lost-outline: 1px solid var(--aiec-lifecycle-lost-dark);
+}
+
+/* Only the Blocked (red) pin animates — UX Arch §3.14. Reduced-motion twin
+   is the static state: the pulse ring is simply not rendered. */
+@keyframes aiec-lifecycle-blocked-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0
+      color-mix(in srgb, var(--aiec-lifecycle-blocked) 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px
+      color-mix(in srgb, var(--aiec-lifecycle-blocked) 0%, transparent);
+  }
+}
+
+.aiec-lifecycle-blocked-pulse {
+  animation: aiec-lifecycle-blocked-pulse var(--aiec-motion-alert-in) ease-out 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aiec-lifecycle-blocked-pulse {
+    animation: none;
+  }
+}

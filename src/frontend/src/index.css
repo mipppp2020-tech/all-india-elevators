@@ -1,3 +1,13 @@
+/*
+ * AIEC design tokens (spec 01) — additive, theme-scoped under
+ * [data-aiec-theme="..."]. Existing shadcn/DESIGN.md tokens below are
+ * untouched; no screen consumes --aiec-* yet (out of scope for spec 01 —
+ * "any component, any screen" is explicitly excluded). See
+ * context/current-issues.md for the tracked follow-up on migrating
+ * existing screens and the legacy 11-state job badges onto this system.
+ */
+@import "./styles/tokens/index.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

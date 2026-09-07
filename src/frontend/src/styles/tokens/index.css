@@ -1,0 +1,16 @@
+/*
+ * AIEC design token system — entry point.
+ * Spec: context/feature-specs/01-design-tokens-and-themes.md.
+ *
+ * Import order matters: primitives and lifecycle are theme-independent and
+ * must load before the five role themes so a theme file can rely on them
+ * (e.g. --aiec-density set by primitives' field-scale selector).
+ */
+
+@import "./primitives.css";
+@import "./lifecycle.css";
+@import "./sunlight.css";
+@import "./slate.css";
+@import "./premium.css";
+@import "./command.css";
+@import "./executive.css";

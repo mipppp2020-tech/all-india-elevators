@@ -9,7 +9,10 @@
     "copy:env": "cp env.json dist/",
     "typecheck": "tsc --noEmit",
     "check": "biome check src",
-    "fix": "biome check --write src"
+    "fix": "biome check --write src",
+    "check:tokens": "node scripts/check-token-literals.mjs",
+    "check:tokens:new": "node scripts/check-token-literals.mjs --strict src/styles/tokens src/components/theme-provider.tsx src/pages/dev/TokenSheet.tsx",
+    "check:tokens:contrast": "node scripts/check-token-contrast.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^1.9.0",

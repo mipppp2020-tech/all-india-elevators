@@ -1,0 +1,8 @@
+# Dependencies
+node_modules/
+
+# Transient — cleared before every commit; never tracked. See context/README.
+context/current-issues.md
+
+# OS / editor cruft
+.DS_Store

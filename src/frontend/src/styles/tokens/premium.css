@@ -1,0 +1,36 @@
+/*
+ * Premium — Customer. Online-first with graceful degradation.
+ * Source: 02_AIEC_Design_System.md §2.2. Values are [SOURCE] hex. Gold is
+ * pushed toward brass so the accent reads as material, not a yellow
+ * highlight; the brighter gold (`accent-2`) is reserved for the progress
+ * ring alone — the one element carrying the whole customer relationship.
+ */
+
+[data-aiec-theme="premium"] {
+  --aiec-surface: #fcfaf6;
+  --aiec-surface-2: #f4f0e8;
+  --aiec-ink: #1a1712;
+  --aiec-ink-2: #6b6355;
+  --aiec-accent: #8c6a21; /* deep brass */
+  --aiec-accent-2: #c9a227; /* gold — progress ring only, never a general accent */
+}
+
+/* High-contrast variant — [RECOMMENDED IMPLEMENTATION — G21]. */
+[data-aiec-theme="premium"][data-aiec-a11y="high-contrast"] {
+  --aiec-surface: #ffffff;
+  --aiec-surface-2: #ffffff;
+  --aiec-ink: #000000;
+  --aiec-ink-2: #1a1712;
+  --aiec-accent: #6b5019;
+  --aiec-accent-2: #a8841c;
+}
+
+/* Night variant — [RECOMMENDED IMPLEMENTATION — G21]. */
+[data-aiec-theme="premium"][data-aiec-a11y="night"] {
+  --aiec-surface: #1a1712;
+  --aiec-surface-2: #241f18;
+  --aiec-ink: #fcfaf6;
+  --aiec-ink-2: #cfc6b5;
+  --aiec-accent: #c9a227;
+  --aiec-accent-2: #e0bc4e;
+}

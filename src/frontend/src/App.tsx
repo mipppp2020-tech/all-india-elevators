@@ -22,6 +22,8 @@ const TechnicianPage = lazy(() => import("@/pages/TechnicianPage"));
 const CompliancePage = lazy(() => import("@/pages/CompliancePage"));
 const OEMPage = lazy(() => import("@/pages/OEMPage"));
 const TechnicianDirectory = lazy(() => import("@/pages/TechnicianDirectory"));
+// Spec 01's own verification surface (design tokens/themes), not a product screen.
+const TokenSheet = lazy(() => import("@/pages/dev/TokenSheet"));
 
 // ─── Tab definitions ──────────────────────────────────────────────────────────
 export type TabId =
@@ -31,7 +33,8 @@ export type TabId =
   | "technician"
   | "compliance"
   | "oem"
-  | "directory";
+  | "directory"
+  | "tokens";
 
 export const TABS: {
   id: TabId;
@@ -44,6 +47,7 @@ export const TABS: {
   { id: "compliance", component: CompliancePage },
   { id: "oem", component: OEMPage },
   { id: "directory", component: TechnicianDirectory },
+  { id: "tokens", component: TokenSheet },
 ];
 
 // ─── URL helpers ──────────────────────────────────────────────────────────────
@@ -59,6 +63,7 @@ function getTabFromURL(): TabId {
       "compliance",
       "oem",
       "directory",
+      "tokens",
     ];
     return valid.includes(tab as TabId) ? (tab as TabId) : "landing";
   } catch {
@@ -175,6 +180,11 @@ function TabContent({ activeTab }: { activeTab: TabId }) {
       </Suspense>
     ),
     directory: <DirectoryPageProtected />,
+    tokens: (
+      <Suspense fallback={<PageLoader />}>
+        <TokenSheet />
+      </Suspense>
+    ),
   };
 
   return (

@@ -1,0 +1,35 @@
+/*
+ * Executive — Owner. Almost no colour: two semantic values for direction
+ * of travel, nothing else. Numbers never count up (DS §4.1) and the Owner's
+ * screen must read in 10 seconds — restraint is the point of this theme,
+ * not a placeholder for more tokens later.
+ * Source: 02_AIEC_Design_System.md §2.2. Values are [SOURCE] hex.
+ */
+
+[data-aiec-theme="executive"] {
+  --aiec-surface: #08090b;
+  --aiec-ink: #f2f5f8;
+  --aiec-ink-2: #7e8894;
+  --aiec-positive: #2fa36b;
+  --aiec-negative: #f2564a;
+}
+
+/* High-contrast variant — [RECOMMENDED IMPLEMENTATION — G21]. */
+[data-aiec-theme="executive"][data-aiec-a11y="high-contrast"] {
+  --aiec-surface: #000000;
+  --aiec-ink: #ffffff;
+  --aiec-ink-2: #d9d9d9;
+  --aiec-positive: #3ee08a;
+  --aiec-negative: #ff6a5a;
+}
+
+/* Night variant — [RECOMMENDED IMPLEMENTATION — G21]. Executive's base
+   theme is already dark; the night twin is unchanged, defined for
+   completeness and so no consumer needs a fallback branch. */
+[data-aiec-theme="executive"][data-aiec-a11y="night"] {
+  --aiec-surface: #08090b;
+  --aiec-ink: #f2f5f8;
+  --aiec-ink-2: #7e8894;
+  --aiec-positive: #2fa36b;
+  --aiec-negative: #f2564a;
+}

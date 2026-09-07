@@ -16,6 +16,38 @@ export default {
     },
     extend: {
       colors: {
+        /*
+         * AIEC design-token colours (spec 01). Additive namespace, mapped
+         * straight to the CSS custom properties in src/styles/tokens/ — no
+         * new screen consumes these yet; the shadcn/DESIGN.md tokens below
+         * are untouched. See context/feature-specs/01-design-tokens-and-themes.md.
+         */
+        aiec: {
+          surface: "var(--aiec-surface)",
+          "surface-2": "var(--aiec-surface-2)",
+          "surface-3": "var(--aiec-surface-3, var(--aiec-surface-2))",
+          panel: "var(--aiec-panel, var(--aiec-surface))",
+          "panel-2": "var(--aiec-panel-2, var(--aiec-surface-2))",
+          ink: "var(--aiec-ink)",
+          "ink-2": "var(--aiec-ink-2)",
+          accent: "var(--aiec-accent)",
+          "accent-ink": "var(--aiec-accent-ink, var(--aiec-ink))",
+          "accent-2": "var(--aiec-accent-2, var(--aiec-accent))",
+          focus: "var(--aiec-focus, var(--aiec-accent))",
+          "slate-safety": "var(--aiec-slate-safety)",
+          positive: "var(--aiec-positive)",
+          negative: "var(--aiec-negative)",
+          lifecycle: {
+            new: "var(--aiec-lifecycle-new)",
+            sales: "var(--aiec-lifecycle-sales)",
+            won: "var(--aiec-lifecycle-won)",
+            transit: "var(--aiec-lifecycle-transit)",
+            installing: "var(--aiec-lifecycle-installing)",
+            complete: "var(--aiec-lifecycle-complete)",
+            blocked: "var(--aiec-lifecycle-blocked)",
+            lost: "var(--aiec-lifecycle-lost)",
+          },
+        },
         border: "oklch(var(--border))",
         input: "oklch(var(--input))",
         ring: "oklch(var(--ring) / <alpha-value>)",
@@ -76,6 +108,36 @@ export default {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        "aiec-input": "var(--aiec-radius-input)",
+        "aiec-card": "var(--aiec-radius-card)",
+        "aiec-sheet": "var(--aiec-radius-sheet)",
+        "aiec-full": "var(--aiec-radius-full)",
+      },
+      spacing: {
+        "aiec-4": "var(--aiec-space-4)",
+        "aiec-8": "var(--aiec-space-8)",
+        "aiec-12": "var(--aiec-space-12)",
+        "aiec-16": "var(--aiec-space-16)",
+        "aiec-24": "var(--aiec-space-24)",
+        "aiec-32": "var(--aiec-space-32)",
+        "aiec-48": "var(--aiec-space-48)",
+        "aiec-64": "var(--aiec-space-64)",
+        "aiec-safe-edge": "var(--aiec-safe-edge)",
+        "aiec-safe-edge-bottom": "var(--aiec-safe-edge-bottom)",
+        "aiec-target-floor": "var(--aiec-target-floor)",
+        "aiec-target-sunlight-primary": "var(--aiec-target-sunlight-primary)",
+        "aiec-target-slate-evidence": "var(--aiec-target-slate-evidence)",
+        "aiec-target-slate-shutter": "var(--aiec-target-slate-shutter)",
+        "aiec-target-sos": "var(--aiec-target-sos)",
+        "aiec-target-command-desktop": "var(--aiec-target-command-desktop)",
+      },
+      transitionDuration: {
+        "aiec-micro": "var(--aiec-motion-micro)",
+        "aiec-transition": "var(--aiec-motion-transition)",
+        "aiec-progress": "var(--aiec-motion-progress)",
+        "aiec-reward": "var(--aiec-motion-reward)",
+        "aiec-alert-in": "var(--aiec-motion-alert-in)",
+        "aiec-spatial": "var(--aiec-motion-spatial)",
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgba(0,0,0,0.05)",

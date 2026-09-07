@@ -1,0 +1,52 @@
+/*
+ * Sunlight — Rider, Candidate. Online-first with graceful degradation.
+ * Source: 02_AIEC_Design_System.md §2.2. Values are [SOURCE] hex, taken
+ * verbatim from the Design System (the PRD only states the general
+ * "white/orange" direction; the DS's saffron-red accent is the precise
+ * implementation of that direction, chosen so it cannot be confused with
+ * the amber transit pin — see context/decision-log.md, resolution of Q2).
+ *
+ * All text in this theme is held to 7:1 contrast (AAA), not the 4.5:1
+ * floor — DS §2.3. Measured ratios: context/token-contrast-report.md.
+ */
+
+[data-aiec-theme="sunlight"] {
+  --aiec-surface: #ffffff;
+  --aiec-surface-2: #f4f5f7;
+  --aiec-ink: #14181c;
+  --aiec-ink-2: #565e68;
+  --aiec-accent: #e8451f; /* saffron-red — controls only, never a pin */
+  --aiec-accent-ink: #ffffff;
+
+  --aiec-density: field;
+}
+
+/*
+ * High-contrast variant — Law 7 requires every theme to ship one; DS does
+ * not specify exact values for it. [RECOMMENDED IMPLEMENTATION — exact
+ * palette pending design sign-off, logged as G21 in current-issues.md]:
+ * push to the extremes already present in the base theme rather than
+ * invent new hues.
+ */
+[data-aiec-theme="sunlight"][data-aiec-a11y="high-contrast"] {
+  --aiec-surface: #ffffff;
+  --aiec-surface-2: #ffffff;
+  --aiec-ink: #000000;
+  --aiec-ink-2: #000000;
+  --aiec-accent: #b8300f;
+  --aiec-accent-ink: #ffffff;
+}
+
+/*
+ * Night variant — [RECOMMENDED IMPLEMENTATION — G21]. Sunlight is
+ * online-first for outdoor daylight capture; the night twin lowers surface
+ * luminance for a rider working after dusk while preserving the AAA floor.
+ */
+[data-aiec-theme="sunlight"][data-aiec-a11y="night"] {
+  --aiec-surface: #1c1f23;
+  --aiec-surface-2: #26292e;
+  --aiec-ink: #f4f5f7;
+  --aiec-ink-2: #b7bcc4;
+  --aiec-accent: #ff6a3d;
+  --aiec-accent-ink: #14181c;
+}

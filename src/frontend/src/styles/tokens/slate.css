@@ -1,0 +1,52 @@
+/*
+ * Slate — Technician, QC. Architected offline-first — a genuine
+ * architectural fork from Sunlight/Premium, not a preference.
+ * Source: 02_AIEC_Design_System.md §2.2. Values are [SOURCE] hex.
+ */
+
+[data-aiec-theme="slate"] {
+  --aiec-surface: #0e1416;
+  --aiec-surface-2: #182024;
+  --aiec-surface-3: #212c31;
+  --aiec-ink: #e9eff1;
+  --aiec-ink-2: #9aa8ae;
+  --aiec-accent: #22c7c7; /* cyan — reads under a head torch, absent from the lifecycle ramp */
+
+  /* SOS-only value. No other element in this theme may use it — DS §2.2. */
+  --aiec-slate-safety: #ff4d3d;
+
+  --aiec-density: field;
+}
+
+/*
+ * High-contrast variant — [RECOMMENDED IMPLEMENTATION — G21, see
+ * sunlight.css]. Slate is already low-glare/dark; high-contrast pushes ink
+ * to pure white and widens the accent/safety separation further.
+ */
+[data-aiec-theme="slate"][data-aiec-a11y="high-contrast"] {
+  --aiec-surface: #000000;
+  --aiec-surface-2: #0a0a0a;
+  --aiec-surface-3: #141414;
+  --aiec-ink: #ffffff;
+  --aiec-ink-2: #d9d9d9;
+  --aiec-accent: #3ee3e3;
+  --aiec-slate-safety: #ff6a5a;
+}
+
+/*
+ * Night variant — [RECOMMENDED IMPLEMENTATION — G21]. Slate's base theme is
+ * already a dark/low-glare surface; the night twin is the same palette
+ * with the safety colour intensified for a dark-shaft, torch-lit read.
+ */
+[data-aiec-theme="slate"][data-aiec-a11y="night"] {
+  --aiec-surface: #0e1416;
+  --aiec-surface-2: #182024;
+  --aiec-surface-3: #212c31;
+  --aiec-ink: #e9eff1;
+  --aiec-ink-2: #9aa8ae;
+  --aiec-accent: #22c7c7;
+  /* #ff6a5a (the high-contrast value) measures 6.60:1 against this surface,
+     short of the 7:1 safety floor — lightened to #ff8577 (7.85:1). See
+     context/token-contrast-report.md. */
+  --aiec-slate-safety: #ff8577;
+}

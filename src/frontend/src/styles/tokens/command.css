@@ -1,0 +1,81 @@
+/*
+ * Command — Admin (dark), Sales Desk (light), Supplier (light/"warehouse").
+ * Source: 02_AIEC_Design_System.md §2.2.
+ *
+ * Resolution of current-issues.md C6 [decision-log.md]: "Command light" and
+ * "Command warehouse" are the same light variant DS defines ("Light variant
+ * for Sales and Supplier inverts surface and ink, keeping the same rule"),
+ * applied to two different roles — not a third, separately-specified
+ * palette. There are 5 themes plus accessibility (high-contrast/night)
+ * variants; Sunlight-aspirational (Candidate) and Slate-judicial (QC) are
+ * the base Sunlight/Slate themes applied to a different role, not distinct
+ * palettes either. See ui-context.md.
+ *
+ * Command has no accent fill at all — primary actions are ink-inverse
+ * solids; only `focus` carries hue, because Command sits over a map full of
+ * blue/red pins and every other hue on the screen must mean state.
+ *
+ * Two independent attributes compose here: `data-aiec-variant="light"`
+ * (the role-flavor axis — Command only) and `data-aiec-a11y` (the
+ * accessibility axis every theme has). They are independent so a light
+ * Command surface can still ask for high-contrast or night.
+ */
+
+[data-aiec-theme="command"] {
+  --aiec-surface: #0a0e12;
+  --aiec-panel: #121820;
+  --aiec-panel-2: #1a222c;
+  --aiec-ink: #dce4ec;
+  --aiec-ink-2: #8494a4;
+  --aiec-focus: #4c8df6; /* focus rings only */
+  /* No --aiec-accent on Command by design — see rule above. Any consumer
+     that needs a "primary action" colour on Command must use ink-inverse,
+     not this token; --aiec-accent is intentionally left undefined here so
+     a component that reaches for it fails loudly instead of silently
+     inheriting another theme's accent. */
+}
+
+/* Light variant — Sales Desk, Supplier ("warehouse" context). DS §2.2:
+   inverts surface and ink, keeping the no-accent-fill rule. */
+[data-aiec-theme="command"][data-aiec-variant="light"] {
+  --aiec-surface: #dce4ec;
+  --aiec-panel: #eef2f6;
+  --aiec-panel-2: #f8fafc;
+  --aiec-ink: #0a0e12;
+  --aiec-ink-2: #4a5a6a;
+  --aiec-focus: #1f5fd6;
+}
+
+/* High-contrast variant, dark branch — [RECOMMENDED IMPLEMENTATION — G21]. */
+[data-aiec-theme="command"][data-aiec-a11y="high-contrast"] {
+  --aiec-surface: #000000;
+  --aiec-panel: #000000;
+  --aiec-panel-2: #0a0a0a;
+  --aiec-ink: #ffffff;
+  --aiec-ink-2: #d9d9d9;
+  --aiec-focus: #7aabff;
+}
+
+/* High-contrast variant, light branch — [RECOMMENDED IMPLEMENTATION — G21]. */
+[data-aiec-theme="command"][data-aiec-variant="light"][data-aiec-a11y="high-contrast"] {
+  --aiec-surface: #ffffff;
+  --aiec-panel: #ffffff;
+  --aiec-panel-2: #f2f2f2;
+  --aiec-ink: #000000;
+  --aiec-ink-2: #262626;
+  --aiec-focus: #0d4bb8;
+}
+
+/* Night variant — [RECOMMENDED IMPLEMENTATION — G21]. Command's dark
+   (Admin) calibration already is the night-appropriate surface, so the
+   night twin only has visible effect on the light (Sales/Supplier) branch,
+   which it collapses back to the dark palette. */
+[data-aiec-theme="command"][data-aiec-a11y="night"],
+[data-aiec-theme="command"][data-aiec-variant="light"][data-aiec-a11y="night"] {
+  --aiec-surface: #0a0e12;
+  --aiec-panel: #121820;
+  --aiec-panel-2: #1a222c;
+  --aiec-ink: #dce4ec;
+  --aiec-ink-2: #8494a4;
+  --aiec-focus: #4c8df6;
+}
