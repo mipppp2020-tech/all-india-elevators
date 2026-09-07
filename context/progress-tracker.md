@@ -16,10 +16,24 @@ Stand up the design-token system and the status/gate primitives that every other
 
 ## Frontend gate
 
-`FRONTEND_REVIEW_GATE: NOT REACHED`
+`FRONTEND_REVIEW_GATE: AWAITING HUMAN APPROVAL`
 `FRONTEND_BASELINE_V1: NOT RECORDED`
 
 Criteria: `frontend-review.md`. Do not begin contracts, database or backend work before this gate passes.
+
+**2026-09-07** — Clickable prototype published as a Claude Design canvas
+(15 artboards, 4 pages: Foundations, Roles, Mechanisms, Responsive) covering
+all 9 role home surfaces with realistic mock data, the 5 payment gates as the
+customer meets them, the triple-key unlock (interactive, no override/no
+partial-progress demonstrated), evidence capture with no gallery affordance,
+QC's PASS/CONDITIONAL/FAIL symmetry, the 13 component states + status
+grammar, offline/waiting/blocked distinctions, trilingual parity (EN/MR/HI)
+on two representative screens, and the 5 responsive breakpoints on one flow.
+Not literally exhaustive across all 9 roles × 5 themes × every state × 3
+languages × 5 breakpoints (that combinatorial set is hundreds of screens) —
+a representative pass against every checklist bullet in `frontend-review.md`,
+built for human review now. Awaiting approval before recording
+`FRONTEND_BASELINE_V1` and continuing to contracts/database/backend.
 
 ---
 
