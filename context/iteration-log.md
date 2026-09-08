@@ -49,3 +49,35 @@ Protocol, and what the next session does with this line:
 - next iteration: `01-design-tokens-and-themes` — **but Q1 and Q2 in
   `decision-log.md` should be answered first**
 - COOLDOWN_STARTED_AT: 2026-09-06T00:00:00Z
+
+### ITER-001 — Rider role, production code round 2
+
+- date: 2026-09-08
+- objective: continue the human-directed production-code frontend build
+  (still pre-`FRONTEND_REVIEW_GATE`) with the next flagship role
+- spec: none formally opened — this is the same deliberate, human-directed
+  compression of the spec sequence already recorded for the canvas and the
+  first production-code round (`progress-tracker.md` session notes,
+  2026-09-07)
+- scope: Rider role only — mock data, hooks, i18n (EN/MR/HI), page,
+  role/App wiring
+- files touched: `src/frontend/src/{mocks/aiecData.ts, hooks/aiec/
+  useAiecData.ts, i18n/{en,mr,hi}.json, pages/aiec/rider/index.tsx,
+  theme/roles.ts, App.tsx}`, `context/progress-tracker.md`
+- verification performed: `pnpm typecheck`, `pnpm check` (biome — 2 a11y
+  findings fixed: `noSvgWithoutTitle`, `useSemanticElements`), `pnpm build`,
+  all clean; real-browser (Playwright) smoke test at 390px and 834px widths
+  covering initial render, the CAPTURE mutation flow, and an EN→MR language
+  switch — all correct
+- result: 4 of 9 roles now real code (Rider, Customer, Technician, Admin);
+  committed `77de063`, pushed to `claude/aiec-git-project-setup-zbdouo`
+  (PR #13)
+- issues found: no design-system token exists for a map "your live
+  position" marker — canvas used a literal hex that collides with the
+  `sales` lifecycle hue; substituted the theme's accent token and logged
+  as `current-issues.md` G25 rather than copying the literal
+- decisions made: none beyond G25's interim substitution
+- next iteration: another flagship role (Sales Desk, QC, Supplier,
+  Candidate or Owner) if human direction continues in this vein, or
+  `FRONTEND_REVIEW_GATE` approval / refinement feedback if not
+- COOLDOWN_STARTED_AT: 2026-09-08T14:37:39Z
