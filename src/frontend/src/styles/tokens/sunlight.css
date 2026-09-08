@@ -1,0 +1,40 @@
+/**
+ * Sunlight — Rider, Candidate. Source: 02_AIEC_Design_System.md §2.2.
+ * Sunlight is held to AAA (7:1) contrast everywhere: direct sun costs a
+ * stop of effective contrast, so this theme drives from luminance first.
+ */
+[data-theme="sunlight"] {
+  /* Semantic AIEC tokens */
+  --aiec-surface: 255 255 255; /* #FFFFFF */
+  --aiec-surface-2: 244 245 247; /* #F4F5F7 */
+  --aiec-ink: 20 24 28; /* #14181C */
+  --aiec-ink-2: 86 94 104; /* #565E68 */
+  --aiec-accent: 232 69 31; /* #E8451F — saffron-red, controls only, never a pin */
+  --aiec-accent-ink: 255 255 255;
+  --aiec-border: 226 228 232;
+  --aiec-focus: 232 69 31;
+
+  --aiec-target-primary: var(--aiec-target-sunlight-primary);
+  --aiec-contrast-floor: 7; /* AAA */
+
+  /* Bridge to shadcn/Tailwind primitive slots so existing ui/* components render unmodified */
+  --background: var(--aiec-surface);
+  --foreground: var(--aiec-ink);
+  --card: var(--aiec-surface-2);
+  --card-foreground: var(--aiec-ink);
+  --popover: var(--aiec-surface-2);
+  --popover-foreground: var(--aiec-ink);
+  --primary: var(--aiec-accent);
+  --primary-foreground: var(--aiec-accent-ink);
+  --secondary: var(--aiec-surface-2);
+  --secondary-foreground: var(--aiec-ink);
+  --muted: var(--aiec-surface-2);
+  --muted-foreground: var(--aiec-ink-2);
+  --accent: var(--aiec-accent);
+  --accent-foreground: var(--aiec-accent-ink);
+  --destructive: 242 86 74;
+  --destructive-foreground: 255 255 255;
+  --border: var(--aiec-border);
+  --input: var(--aiec-border);
+  --ring: var(--aiec-focus);
+}

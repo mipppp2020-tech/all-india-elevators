@@ -1,0 +1,43 @@
+/**
+ * Slate — Technician, QC. Source: 02_AIEC_Design_System.md §2.2.
+ * Low-glare, offline-first (UX Arch Part 0.6). `--aiec-safety` is reserved
+ * for the SOS control ONLY — no other element may use it (DS §2.2, C7 in
+ * decision-log.md). QC uses the same tokens ("judicial" is a density/copy
+ * variant, not a separate theme — C6 in decision-log.md).
+ */
+[data-theme="slate"] {
+  --aiec-surface: 14 20 22; /* #0E1416 */
+  --aiec-surface-2: 24 32 36; /* #182024 */
+  --aiec-surface-3: 33 44 49; /* #212C31 */
+  --aiec-ink: 233 239 241; /* #E9EFF1 */
+  --aiec-ink-2: 154 168 174; /* #9AA8AE */
+  --aiec-accent: 34 199 199; /* #22C7C7 cyan */
+  --aiec-accent-ink: 14 20 22;
+  --aiec-safety: 255 77 61; /* #FF4D3D — SOS only, never anything else */
+  --aiec-border: 33 44 49;
+  --aiec-focus: 34 199 199;
+
+  --aiec-target-primary: var(--aiec-target-slate-shutter);
+  --aiec-target-evidence: var(--aiec-target-slate-evidence);
+  --aiec-contrast-floor: 4.5;
+
+  --background: var(--aiec-surface);
+  --foreground: var(--aiec-ink);
+  --card: var(--aiec-surface-2);
+  --card-foreground: var(--aiec-ink);
+  --popover: var(--aiec-surface-2);
+  --popover-foreground: var(--aiec-ink);
+  --primary: var(--aiec-accent);
+  --primary-foreground: var(--aiec-accent-ink);
+  --secondary: var(--aiec-surface-2);
+  --secondary-foreground: var(--aiec-ink);
+  --muted: var(--aiec-surface-2);
+  --muted-foreground: var(--aiec-ink-2);
+  --accent: var(--aiec-accent);
+  --accent-foreground: var(--aiec-accent-ink);
+  --destructive: 242 86 74;
+  --destructive-foreground: 233 239 241;
+  --border: var(--aiec-border);
+  --input: var(--aiec-border);
+  --ring: var(--aiec-focus);
+}

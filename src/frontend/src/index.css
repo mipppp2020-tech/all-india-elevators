@@ -1,3 +1,16 @@
+/* AIEC design tokens — see src/styles/tokens/README below each file's header
+   for its source-of-truth section. Order matters: primitives/lifecycle are
+   theme-independent and load first; theme files scope under [data-theme].
+   @import must precede all other rules (CSS spec), so this comes before
+   @tailwind below. */
+@import "./styles/tokens/primitives.css";
+@import "./styles/tokens/lifecycle.css";
+@import "./styles/tokens/sunlight.css";
+@import "./styles/tokens/slate.css";
+@import "./styles/tokens/premium.css";
+@import "./styles/tokens/command.css";
+@import "./styles/tokens/executive.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -9,127 +22,48 @@
     --font-mono: "JetBrains Mono", monospace;
     --radius: 0.5rem;
 
-    --background: 0.99 0.003 250;
-    --foreground: 0.12 0.01 250;
-    --card: 1.0 0 0;
-    --card-foreground: 0.12 0.01 250;
-    --popover: 1.0 0 0;
-    --popover-foreground: 0.12 0.01 250;
+    /* Fallback slots (used only if no [data-theme] is set yet, e.g. first paint) */
+    --background: 10 14 18;
+    --foreground: 220 228 236;
+    --card: 18 24 32;
+    --card-foreground: 220 228 236;
+    --popover: 18 24 32;
+    --popover-foreground: 220 228 236;
+    --primary: 220 228 236;
+    --primary-foreground: 10 14 18;
+    --secondary: 26 34 44;
+    --secondary-foreground: 220 228 236;
+    --muted: 18 24 32;
+    --muted-foreground: 132 148 164;
+    --accent: 26 34 44;
+    --accent-foreground: 220 228 236;
+    --destructive: 242 86 74;
+    --destructive-foreground: 255 255 255;
+    --border: 26 34 44;
+    --input: 26 34 44;
+    --ring: 76 141 246;
 
-    --primary: 0.5 0.18 240;
-    --primary-foreground: 0.98 0.003 240;
+    --chart-1: 47 163 107;
+    --chart-2: 217 185 60;
+    --chart-3: 240 163 43;
+    --chart-4: 164 129 239;
+    --chart-5: 82 150 245;
 
-    --secondary: 0.95 0.003 250;
-    --secondary-foreground: 0.25 0.01 250;
-    --muted: 0.94 0.008 250;
-    --muted-foreground: 0.52 0.005 250;
-
-    --accent: 0.65 0.15 55;
-    --accent-foreground: 0.12 0.01 55;
-
-    --destructive: 0.55 0.22 25;
-    --destructive-foreground: 0.98 0.003 25;
-
-    --border: 0.88 0.004 250;
-    --input: 0.88 0.004 250;
-    --ring: 0.5 0.18 240;
-
-    --chart-1: 0.65 0.18 150;
-    --chart-2: 0.6 0.15 55;
-    --chart-3: 0.7 0.12 25;
-    --chart-4: 0.55 0.14 310;
-    --chart-5: 0.65 0.15 30;
-
-    --sidebar: 0.98 0.003 250;
-    --sidebar-foreground: 0.12 0.01 250;
-    --sidebar-primary: 0.5 0.18 240;
-    --sidebar-primary-foreground: 0.98 0.003 240;
-    --sidebar-accent: 0.94 0.008 250;
-    --sidebar-accent-foreground: 0.25 0.01 250;
-    --sidebar-border: 0.88 0.004 250;
-    --sidebar-ring: 0.5 0.18 240;
-
-    /* Card interaction */
-    --card-hover-shadow: 0 4px 20px oklch(0.72 0.16 55 / 0.18);
-  }
-
-  .dark {
-    --background: 0.14 0.012 260;
-    --foreground: 0.93 0.008 260;
-    --card: 0.18 0.015 260;
-    --card-foreground: 0.93 0.008 260;
-    --popover: 0.22 0.018 260;
-    --popover-foreground: 0.93 0.008 260;
-
-    --primary: 0.72 0.16 55;
-    --primary-foreground: 0.14 0.012 55;
-
-    --secondary: 0.22 0.015 260;
-    --secondary-foreground: 0.82 0.008 260;
-    --muted: 0.22 0.015 260;
-    --muted-foreground: 0.58 0.008 260;
-
-    --accent: 0.75 0.18 55;
-    --accent-foreground: 0.14 0.012 55;
-
-    --destructive: 0.55 0.22 25;
-    --destructive-foreground: 0.93 0.008 25;
-
-    --border: 0.28 0.018 260;
-    --input: 0.28 0.018 260;
-    --ring: 0.72 0.16 55;
-
-    --chart-1: 0.65 0.18 150;
-    --chart-2: 0.72 0.15 55;
-    --chart-3: 0.6 0.16 25;
-    --chart-4: 0.55 0.14 310;
-    --chart-5: 0.58 0.12 180;
-
-    --sidebar: 0.16 0.014 260;
-    --sidebar-foreground: 0.93 0.008 260;
-    --sidebar-primary: 0.72 0.16 55;
-    --sidebar-primary-foreground: 0.14 0.012 55;
-    --sidebar-accent: 0.22 0.015 260;
-    --sidebar-accent-foreground: 0.82 0.008 260;
-    --sidebar-border: 0.28 0.018 260;
-    --sidebar-ring: 0.72 0.16 55;
-
-    /* Card interaction */
-    --card-hover-shadow: 0 4px 24px oklch(0.72 0.16 55 / 0.22);
-
-    /* ── Job State Timeline Colors (all 11 canonical states) ─────────────── */
-    /* 1. CREATED      */ --state-created: 0.55 0.1 220;
-    /* 2. REQUESTED    */ --state-requested: 0.58 0.12 240;
-    /* 3. ASSIGNED     */ --state-assigned: 0.55 0.14 290;
-    /* 4. ACCEPTED     */ --state-accepted: 0.6 0.14 270;
-    /* 5. EN_ROUTE     */ --state-en-route: 0.62 0.15 240;
-    /* 6. ON_SITE      */ --state-on-site: 0.72 0.16 55;
-    /* 7. SAFETY_CHECK */ --state-safety-check: 0.68 0.16 30;
-    /* 8. IN_PROGRESS  */ --state-in-progress: 0.65 0.18 150;
-    /* 9. COMPLETED    */ --state-completed: 0.68 0.16 148;
-    /* 10. INVOICED    */ --state-invoiced: 0.62 0.14 200;
-    /* 11. PAYMENT_PENDING */ --state-payment-pending: 0.65 0.15 55;
-    /* 12. PAID        */ --state-paid: 0.65 0.18 148;
-    /* 13. INSPECTED   */ --state-inspected: 0.6 0.12 180;
-    /* 14. CLOSED      */ --state-closed: 0.42 0.06 260;
-    /* 15. CANCELLED   */ --state-cancelled: 0.42 0.06 260;
-    /* 16. DISPUTED    */ --state-disputed: 0.55 0.22 25;
-
-    /* Legacy state aliases */
-    --state-pending: 0.42 0.06 260;
-    --state-work-ongoing: 0.65 0.18 150;
-    --state-sign-off: 0.55 0.14 310;
-    --state-payment: 0.68 0.15 310;
-    --state-rejected: 0.55 0.22 25;
-    --state-escalated: 0.65 0.22 25;
-    --state-no-show: 0.52 0.12 30;
+    --sidebar: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
   }
 
   * {
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    @apply bg-background text-foreground font-aiec antialiased;
   }
 }
 
@@ -152,336 +86,37 @@
 }
 
 @layer utilities {
-  /* ── Transitions ──────────────────────────────────────────────────────── */
-  .transition-smooth {
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Money/ID numerals: tabular lining figures, locked line-height so a
+     credit animation never shifts the row it sits in. DS §1.4 */
+  .aiec-tabular-nums {
+    font-variant-numeric: tabular-nums lining-nums;
   }
 
-  .transition-fast {
-    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  /* Field-theme type scale — Sunlight/Slate. DS §1.2. micro is banned here. */
+  .text-field-title-l {
+    font-size: var(--aiec-text-field-title-l);
+    line-height: var(--aiec-text-field-title-l-lh);
+  }
+  .text-field-title {
+    font-size: var(--aiec-text-field-title);
+    line-height: var(--aiec-text-field-title-lh);
+  }
+  .text-field-body-l {
+    font-size: var(--aiec-text-field-body-l);
+    line-height: var(--aiec-text-field-body-l-lh);
+  }
+  .text-field-body {
+    font-size: var(--aiec-text-field-body);
+    line-height: var(--aiec-text-field-body-lh);
+  }
+  .text-field-caption {
+    font-size: var(--aiec-text-field-caption);
+    line-height: var(--aiec-text-field-caption-lh);
   }
 
-  /* ── Card Hover: lift + amber glow ───────────────────────────────────── */
-  .card-hover {
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .card-hover:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--card-hover-shadow);
-  }
-
-  /* ── Table Row Hover ─────────────────────────────────────────────────── */
-  .table-row-hover {
-    transition: background-color 0.15s ease;
-  }
-  .table-row-hover:hover {
-    background-color: oklch(var(--card) / 0.6);
-  }
-
-  /* ── Responsive containers ───────────────────────────────────────────── */
-  .table-scroll {
-    @apply overflow-x-auto -mx-0 w-full;
-    scrollbar-width: thin;
-    scrollbar-color: oklch(var(--border)) transparent;
-  }
-  .table-scroll::-webkit-scrollbar {
-    height: 4px;
-  }
-  .table-scroll::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  .table-scroll::-webkit-scrollbar-thumb {
-    background-color: oklch(var(--border));
-    border-radius: 2px;
-  }
-
-  .container-2xl {
-    @apply mx-auto w-full max-w-screen-2xl px-4 sm:px-6;
-  }
-
-  /* ── Status badges — semantic 11-state job lifecycle ─────────────────── */
-  .status-badge {
-    @apply inline-flex items-center rounded px-2.5 py-1 text-xs font-semibold;
-  }
-
-  .status-pending {
-    @apply bg-slate-900/40 text-slate-200;
-  }
-
-  .status-in-progress {
-    @apply bg-amber-900/40 text-amber-300;
-  }
-
-  .status-safety-check {
-    @apply bg-orange-900/40 text-orange-300;
-  }
-
-  .status-work-ongoing {
-    @apply bg-green-900/40 text-green-300;
-  }
-
-  .status-sign-off {
-    @apply bg-purple-900/40 text-purple-300;
-  }
-
-  .status-payment {
-    @apply bg-blue-900/40 text-blue-300;
-  }
-
-  .status-closed {
-    @apply bg-zinc-900/40 text-zinc-300;
-  }
-
-  .status-rejected {
-    @apply bg-red-900/40 text-red-300;
-  }
-
-  .status-cancelled {
-    @apply bg-slate-900/40 text-slate-300;
-  }
-
-  .status-escalated {
-    @apply bg-red-900/50 text-red-200 font-bold;
-  }
-
-  .status-no-show {
-    @apply bg-orange-900/50 text-orange-200;
-  }
-
-  /* Legacy badge classes for backwards compatibility */
-  .status-success {
-    @apply bg-green-900/30 text-green-300;
-  }
-
-  .status-critical {
-    @apply bg-red-900/30 text-red-300;
-  }
-
-  .status-warning {
-    @apply bg-amber-900/30 text-amber-300;
-  }
-
-  .status-info {
-    @apply bg-blue-900/30 text-blue-300;
-  }
-
-  /* ── KPI card styling ────────────────────────────────────────────────── */
-  .kpi-card {
-    @apply rounded border border-border bg-card p-4 data-dense card-hover;
-  }
-
-  .kpi-value {
-    @apply font-display text-2xl font-bold tracking-tight text-foreground;
-  }
-
-  .kpi-label {
-    @apply text-xs font-semibold uppercase tracking-widest text-muted-foreground;
-  }
-
-  .kpi-change {
-    @apply text-xs font-medium;
-  }
-
-  .kpi-change-positive {
-    @apply text-green-300;
-  }
-
-  .kpi-change-negative {
-    @apply text-red-300;
-  }
-
-  /* ── Data table styling ──────────────────────────────────────────────── */
-  .data-table {
-    @apply w-full border-collapse text-sm;
-  }
-
-  .data-table-header {
-    @apply border-b border-border text-xs font-semibold uppercase tracking-widest text-muted-foreground;
-    background-color: oklch(var(--card) / 0.5);
-  }
-
-  .data-table-cell {
-    @apply border-b border-border px-4 py-3;
-  }
-
-  .data-table-row {
-    @apply transition-smooth table-row-hover;
-  }
-  .data-table-row:hover {
-    background-color: oklch(var(--card) / 0.3);
-  }
-
-  .data-table-row:nth-child(even) {
-    background-color: oklch(var(--card) / 0.1);
-  }
-
-  /* Sticky table header */
-  .data-table-sticky thead th {
-    @apply sticky top-0 z-10;
-    background-color: oklch(var(--card));
-    box-shadow: 0 1px 0 oklch(var(--border));
-  }
-
-  /* ── Timeline visualization ──────────────────────────────────────────── */
-  .timeline-step {
-    @apply relative flex flex-col items-center;
-  }
-
-  .timeline-dot {
-    @apply h-4 w-4 rounded-full border-2 border-border transition-smooth;
-  }
-
-  .timeline-dot-active {
-    @apply border-accent bg-accent;
-  }
-
-  .timeline-connector {
-    @apply h-1 flex-1 bg-border transition-smooth;
-  }
-
-  .timeline-connector-active {
-    @apply bg-accent;
-  }
-
-  .timeline-label {
-    @apply mt-2 text-center text-xs font-medium text-muted-foreground;
-  }
-
-  .timeline-label-active {
-    @apply text-foreground font-semibold;
-  }
-
-  /* ── Dense data layout ───────────────────────────────────────────────── */
-  .data-dense {
-    @apply gap-2 p-3;
-  }
-
-  /* ── Header/navigation styling ───────────────────────────────────────── */
-  .navbar {
-    @apply border-b border-border backdrop-blur;
-    background-color: oklch(var(--sidebar) / 0.5);
-  }
-
-  /* ── Section separators ──────────────────────────────────────────────── */
-  .section-divider {
-    @apply border-t border-border;
-  }
-
-  /* ── Button overrides for amber accent ───────────────────────────────── */
-  .btn-primary {
-    @apply rounded bg-accent px-4 py-2 font-display font-semibold text-accent-foreground transition-smooth;
-  }
-  .btn-primary:hover {
-    background-color: oklch(var(--accent) / 0.9);
-  }
-
-  .btn-secondary {
-    @apply rounded border border-border bg-card px-4 py-2 font-display font-semibold text-foreground transition-smooth;
-  }
-  .btn-secondary:hover {
-    background-color: oklch(var(--card) / 0.8);
-  }
-
-  /* Emergency booking highlight */
-  .btn-emergency {
-    @apply rounded bg-destructive px-4 py-2 font-display font-bold text-destructive-foreground shadow-lg transition-smooth;
-  }
-  .btn-emergency:hover {
-    background-color: oklch(var(--destructive) / 0.9);
-  }
-
-  /* ── Financial table styling ─────────────────────────────────────────── */
-  .financial-value {
-    @apply font-mono text-sm font-semibold text-foreground;
-  }
-
-  .financial-label {
-    @apply font-body text-sm text-muted-foreground;
-  }
-
-  /* ── Compliance checklist ────────────────────────────────────────────── */
-  .compliance-item {
-    @apply flex items-start gap-3 rounded border border-border p-3;
-    background-color: oklch(var(--card) / 0.5);
-  }
-
-  .compliance-check {
-    @apply h-5 w-5 rounded border-2 border-accent;
-  }
-
-  .compliance-check-done {
-    @apply border-green-300 bg-green-300/20;
-  }
-
-  .compliance-check-pending {
-    @apply border-amber-300 bg-amber-300/20;
-  }
-
-  /* ── Sidebar active nav item: amber left border ──────────────────────── */
-  .nav-active {
-    position: relative;
-  }
-  .nav-active::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 6px;
-    bottom: 6px;
-    width: 3px;
-    border-radius: 0 2px 2px 0;
-    background-color: oklch(var(--accent));
-  }
-
-  /* ── Live ticker fade ────────────────────────────────────────────────── */
-  .ticker-fade-enter {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  .ticker-fade-active {
-    opacity: 1;
-    transform: translateY(0);
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
-  .ticker-fade-exit {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .ticker-fade-exit-active {
-    opacity: 0;
-    transform: translateY(-6px);
-    transition: opacity 0.3s ease, transform 0.3s ease;
-  }
-
-  /* ── Progress ring helpers ───────────────────────────────────────────── */
-  .progress-ring-track {
-    stroke: oklch(var(--border));
-    fill: none;
-  }
-  .progress-ring-fill {
-    fill: none;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* ── KPI live-update flash animation ─────────────────────────────────── */
-  @keyframes kpi-flash-keyframes {
-    0% {
-      box-shadow: 0 0 0 0 oklch(0.72 0.16 55 / 0);
-    }
-    30% {
-      box-shadow: 0 0 0 4px oklch(0.72 0.16 55 / 0.35);
-    }
-    100% {
-      box-shadow: 0 0 0 0 oklch(0.72 0.16 55 / 0);
-    }
-  }
-  .kpi-flash {
-    animation: kpi-flash-keyframes 0.6s ease-out forwards;
-  }
-
-  /* ── Demo mode banner ────────────────────────────────────────────────── */
-  .demo-mode-banner {
-    background: oklch(0.85 0.18 80);
-    color: oklch(0.18 0.02 80);
+  /* Devanagari line-height is +2px above the Latin value at every step. DS §1.2 */
+  :lang(mr),
+  :lang(hi) {
+    line-height: calc(1em + 2px + 0.25em);
   }
 }

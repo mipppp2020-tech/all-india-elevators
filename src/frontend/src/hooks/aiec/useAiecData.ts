@@ -1,0 +1,95 @@
+import {
+  type AdminAlert,
+  mockAdminAlerts,
+  mockCustomerJourney,
+  mockEvidenceRejection,
+  mockHandover,
+  mockMapPins,
+  mockShaftReadiness,
+  mockTechnicianStep,
+} from "@/mocks/aiecData";
+/**
+ * React Query hooks wrapping AIEC mock data, in the same call shape
+ * `lib/useCanister.ts` uses for real canister calls (queryKey, staleTime,
+ * async queryFn) — swapping to a real backend later is a small diff here,
+ * not a rewrite of every consuming page.
+ */
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+
+const STALE = 30_000;
+
+/** Simulated network latency so loading states are visibly exercised. */
+function delay<T>(value: T, ms = 250): Promise<T> {
+  return new Promise((resolve) => setTimeout(() => resolve(value), ms));
+}
+
+export function useCustomerJourney() {
+  return useQuery({
+    queryKey: ["aiec", "customer", "journey"],
+    queryFn: () => delay(mockCustomerJourney),
+    staleTime: STALE,
+  });
+}
+
+export function useShaftReadiness() {
+  return useQuery({
+    queryKey: ["aiec", "customer", "shaftReadiness"],
+    queryFn: () => delay(mockShaftReadiness),
+    staleTime: STALE,
+  });
+}
+
+export function useHandover() {
+  return useQuery({
+    queryKey: ["aiec", "customer", "handover"],
+    queryFn: () => delay(mockHandover),
+    staleTime: STALE,
+  });
+}
+
+export function useTechnicianStep() {
+  return useQuery({
+    queryKey: ["aiec", "technician", "currentStep"],
+    queryFn: () => delay(mockTechnicianStep),
+    staleTime: STALE,
+  });
+}
+
+export function useEvidenceRejection(enabled: boolean) {
+  return useQuery({
+    queryKey: ["aiec", "technician", "evidenceRejection"],
+    queryFn: () => delay(mockEvidenceRejection),
+    enabled,
+    staleTime: STALE,
+  });
+}
+
+export function useAdminAlerts() {
+  return useQuery({
+    queryKey: ["aiec", "admin", "alerts"],
+    queryFn: () => delay(mockAdminAlerts),
+    staleTime: STALE,
+  });
+}
+
+export function useAdminMapPins() {
+  return useQuery({
+    queryKey: ["aiec", "admin", "mapPins"],
+    queryFn: () => delay(mockMapPins),
+    staleTime: STALE,
+  });
+}
+
+export function useResolveAlert() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ id }: { id: string; decision: string }) =>
+      delay({ id }, 200),
+    onSuccess: (_data, variables) => {
+      queryClient.setQueryData<AdminAlert[]>(
+        ["aiec", "admin", "alerts"],
+        (prev) => (prev ?? []).filter((a) => a.id !== variables.id),
+      );
+    },
+  });
+}

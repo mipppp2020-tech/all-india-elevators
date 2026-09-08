@@ -1,0 +1,67 @@
+/**
+ * Command — Admin (dark), Sales Desk (light variant), Supplier (warehouse
+ * variant, light). Source: 02_AIEC_Design_System.md §2.2.
+ * Command has NO accent fill at all — primary actions are ink-inverse solids;
+ * only `focus` carries hue. Variants share these tokens (C6 in decision-log.md
+ * — variants are density/copy differences on one theme, not separate themes).
+ */
+[data-theme="command"] {
+  --aiec-surface: 10 14 18; /* #0A0E12 */
+  --aiec-panel: 18 24 32; /* #121820 */
+  --aiec-panel-2: 26 34 44; /* #1A222C */
+  --aiec-ink: 220 228 236; /* #DCE4EC */
+  --aiec-ink-2: 132 148 164; /* #8494A4 */
+  --aiec-focus: 76 141 246; /* #4C8DF6 — focus rings only */
+  --aiec-border: 26 34 44;
+
+  --aiec-target-primary: var(--aiec-target-command-desktop);
+  --aiec-contrast-floor: 4.5;
+
+  /* No accent fill: primary is ink-inverse (light-on-dark solid) */
+  --background: var(--aiec-surface);
+  --foreground: var(--aiec-ink);
+  --card: var(--aiec-panel);
+  --card-foreground: var(--aiec-ink);
+  --popover: var(--aiec-panel-2);
+  --popover-foreground: var(--aiec-ink);
+  --primary: var(--aiec-ink);
+  --primary-foreground: var(--aiec-surface);
+  --secondary: var(--aiec-panel-2);
+  --secondary-foreground: var(--aiec-ink);
+  --muted: var(--aiec-panel);
+  --muted-foreground: var(--aiec-ink-2);
+  --accent: var(--aiec-panel-2);
+  --accent-foreground: var(--aiec-ink);
+  --destructive: 242 86 74;
+  --destructive-foreground: 220 228 236;
+  --border: var(--aiec-border);
+  --input: var(--aiec-border);
+  --ring: var(--aiec-focus);
+}
+
+/* Light variant — Sales Desk, Supplier warehouse. Same rule, inverted surface/ink. */
+[data-theme="command"][data-variant="light"] {
+  --aiec-surface: 244 246 248; /* #F4F6F8 */
+  --aiec-panel: 255 255 255;
+  --aiec-panel-2: 234 238 242;
+  --aiec-ink: 10 14 18; /* #0A0E12 */
+  --aiec-ink-2: 86 94 104;
+  --aiec-border: 220 224 228;
+
+  --background: var(--aiec-surface);
+  --foreground: var(--aiec-ink);
+  --card: var(--aiec-panel);
+  --card-foreground: var(--aiec-ink);
+  --popover: var(--aiec-panel);
+  --popover-foreground: var(--aiec-ink);
+  --primary: var(--aiec-ink);
+  --primary-foreground: var(--aiec-surface);
+  --secondary: var(--aiec-panel-2);
+  --secondary-foreground: var(--aiec-ink);
+  --muted: var(--aiec-panel-2);
+  --muted-foreground: var(--aiec-ink-2);
+  --accent: var(--aiec-panel-2);
+  --accent-foreground: var(--aiec-ink);
+  --border: var(--aiec-border);
+  --input: var(--aiec-border);
+}

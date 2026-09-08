@@ -1,0 +1,34 @@
+/**
+ * AIEC lifecycle ramp — theme-independent, global (Law 2).
+ * Source: 02_AIEC_Design_System.md §2.1.
+ * Resolves against surface polarity (light/dark), never against role/theme.
+ * Pins own these hues. Controls never use them as a fill. Each state also
+ * carries a mandatory SHAPE (see LifecyclePin.tsx) so state survives
+ * colour-blindness and glare independent of hue.
+ */
+:root {
+  --aiec-lifecycle-new-light: 138 144 153; /* #8A9099 */
+  --aiec-lifecycle-new-dark: 118 126 136; /* #767E88 */
+
+  --aiec-lifecycle-sales-light: 31 111 235; /* #1F6FEB */
+  --aiec-lifecycle-sales-dark: 82 150 245; /* #5296F5 */
+
+  --aiec-lifecycle-won-light: 120 71 212; /* #7847D4 */
+  --aiec-lifecycle-won-dark: 164 129 239; /* #A481EF */
+
+  --aiec-lifecycle-transit-light: 217 123 0; /* #D97B00 */
+  --aiec-lifecycle-transit-dark: 240 163 43; /* #F0A32B */
+
+  --aiec-lifecycle-installing-light: 168 131 0; /* #A88300 */
+  --aiec-lifecycle-installing-dark: 217 185 60; /* #D9B93C */
+
+  --aiec-lifecycle-complete-light: 18 128 90; /* #12805A */
+  --aiec-lifecycle-complete-dark: 47 163 107; /* #2FA36B */
+
+  /* Blocked — the only square-with-bang shape in the system */
+  --aiec-lifecycle-blocked-light: 196 43 28; /* #C42B1C */
+  --aiec-lifecycle-blocked-dark: 242 86 74; /* #F2564A */
+
+  --aiec-lifecycle-lost-light: 28 31 35; /* #1C1F23 */
+  --aiec-lifecycle-lost-dark: 11 13 15; /* #0B0D0F, +1px outline */
+}

@@ -35,6 +35,38 @@ a representative pass against every checklist bullet in `frontend-review.md`,
 built for human review now. Awaiting approval before recording
 `FRONTEND_BASELINE_V1` and continuing to contracts/database/backend.
 
+**2026-09-08** — Built a production-code counterpart to the canvas, per
+explicit human direction, still pre-approval: real React/TypeScript
+components in `src/frontend/`, not `.dc.html` mockups. Retired the old
+4-role/single-theme app (`AdminPage`/`ClientPage`/`TechnicianPage`/`OEMPage`/
+`CompliancePage`/`TechnicianDirectory`, `Layout.tsx`'s role model, the old
+`index.css` theme block) that predated this pack, per human confirmation —
+kept the technical scaffold (Vite, TanStack Query, Radix/shadcn primitives,
+biome/tsconfig, the mock-backend split pattern). Shipped: all 5 theme token
+files ported from `02_AIEC_Design_System.md` (`src/frontend/src/styles/
+tokens/`), a role→theme map and `ThemeProvider` for the 9 roles,
+`react-i18next` with real EN/MR/HI translations (the old app only had
+inline EN/HI, no Marathi), 18 shared AIEC components (`KeyringGate`,
+`CustodyLine`, `EvidenceCapture`, `VerificationResult`+`AppealPath`,
+`TripleKeyPanel`, `MoneyMeter`, `EntityCard`/`EntityTimeline`,
+`ContextSheet`, `AlertCard`, `OfflineQueue`, `SafetyOverride`, `DemoRibbon`,
+`RoleSwitcher`, `LanguageSwitch`, `SLAIndicator`, `NextAction`,
+`LifecyclePin`, `ProgressRing`), mock data + React Query hooks mirroring
+`lib/useCanister.ts`'s call shape, and three complete role apps — Customer
+(dashboard/shaft-readiness/handover), Technician (SOP step/evidence
+capture/rejection+appeal), Admin (map/alert queue) — matching the approved
+canvas. `pnpm typecheck`/`pnpm check`/`pnpm build` all pass clean; smoke-
+tested in a real browser (Playwright) against all three roles plus an
+unimplemented-role placeholder — correct theme, copy, and layout confirmed
+by screenshot. The other 6 roles show a named "coming in a later round"
+placeholder in the RoleSwitcher rather than a blank screen or 404.
+Figma was connected mid-session but the account holds a View-only seat
+(likely blocks file creation) and no AIEC Figma file exists yet — skipped
+per human confirmation, revisit only if asked. Anek/Tiro fonts load via a
+Google Fonts `<link>` for now (self-hosting was flagged, not decided).
+`code-standards.md`'s no-literal-tokens rule is not yet lint-enforced in
+this codebase (flagged as a gap, not silently accepted).
+
 **2026-09-07 (expansion, still pre-approval)** — Added 4 more artboards per
 human direction to keep expanding the prototype rather than approve-and-move-on
 yet: `EvidenceRejection` (VerificationResult fail + AppealPath, the "most

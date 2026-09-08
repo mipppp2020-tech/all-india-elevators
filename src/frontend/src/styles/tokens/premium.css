@@ -1,0 +1,40 @@
+/**
+ * Premium — Customer. Source: 02_AIEC_Design_System.md §2.2.
+ * `--aiec-accent-2` (gold) is reserved for the progress ring ONLY — the one
+ * element that carries the whole customer relationship. Nothing else may
+ * use it (see decision-log.md's Handover.dc.html fix, ported here).
+ */
+[data-theme="premium"] {
+  --aiec-surface: 252 250 246; /* #FCFAF6 */
+  --aiec-surface-2: 244 240 232; /* #F4F0E8 */
+  --aiec-ink: 26 23 18; /* #1A1712 */
+  --aiec-ink-2: 107 99 85; /* #6B6355 */
+  --aiec-accent: 140 106 33; /* #8C6A21 deep brass */
+  --aiec-accent-2: 201 162 39; /* #C9A227 gold — progress ring only */
+  --aiec-accent-ink: 255 255 255;
+  --aiec-border: 236 230 216;
+  --aiec-focus: 140 106 33;
+
+  --aiec-target-primary: var(--aiec-target-floor);
+  --aiec-contrast-floor: 4.5;
+
+  --background: var(--aiec-surface);
+  --foreground: var(--aiec-ink);
+  --card: 255 255 255;
+  --card-foreground: var(--aiec-ink);
+  --popover: 255 255 255;
+  --popover-foreground: var(--aiec-ink);
+  --primary: var(--aiec-accent);
+  --primary-foreground: var(--aiec-accent-ink);
+  --secondary: var(--aiec-surface-2);
+  --secondary-foreground: var(--aiec-ink);
+  --muted: var(--aiec-surface-2);
+  --muted-foreground: var(--aiec-ink-2);
+  --accent: var(--aiec-accent);
+  --accent-foreground: var(--aiec-accent-ink);
+  --destructive: 196 43 28;
+  --destructive-foreground: 255 255 255;
+  --border: var(--aiec-border);
+  --input: var(--aiec-border);
+  --ring: var(--aiec-focus);
+}

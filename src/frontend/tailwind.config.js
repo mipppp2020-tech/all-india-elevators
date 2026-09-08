@@ -14,68 +14,117 @@ export default {
         "2xl": "1400px",
       },
     },
+    screens: {
+      xs: "360px", // AIEC breakpoint: old budget Android floor
+      sm: "480px", // AIEC breakpoint: standard phone
+      md: "834px", // AIEC breakpoint: tablet
+      lg: "1440px", // AIEC breakpoint: laptop
+      xl: "1441px", // AIEC breakpoint: admin desktop / wall
+      "2xl": "1536px",
+    },
     extend: {
       colors: {
-        border: "oklch(var(--border))",
-        input: "oklch(var(--input))",
-        ring: "oklch(var(--ring) / <alpha-value>)",
-        background: "oklch(var(--background))",
-        foreground: "oklch(var(--foreground))",
+        // AIEC theme-driven slots — RGB-channel CSS vars so Tailwind's
+        // opacity modifiers (e.g. bg-primary/50) keep working per theme.
+        // See src/styles/tokens/*.css for the per-theme values.
+        border: "rgb(var(--border) / <alpha-value>)",
+        input: "rgb(var(--input) / <alpha-value>)",
+        ring: "rgb(var(--ring) / <alpha-value>)",
+        background: "rgb(var(--background) / <alpha-value>)",
+        foreground: "rgb(var(--foreground) / <alpha-value>)",
         primary: {
-          DEFAULT: "oklch(var(--primary) / <alpha-value>)",
-          foreground: "oklch(var(--primary-foreground))",
+          DEFAULT: "rgb(var(--primary) / <alpha-value>)",
+          foreground: "rgb(var(--primary-foreground) / <alpha-value>)",
         },
         secondary: {
-          DEFAULT: "oklch(var(--secondary) / <alpha-value>)",
-          foreground: "oklch(var(--secondary-foreground))",
+          DEFAULT: "rgb(var(--secondary) / <alpha-value>)",
+          foreground: "rgb(var(--secondary-foreground) / <alpha-value>)",
         },
         destructive: {
-          DEFAULT: "oklch(var(--destructive) / <alpha-value>)",
-          foreground: "oklch(var(--destructive-foreground))",
+          DEFAULT: "rgb(var(--destructive) / <alpha-value>)",
+          foreground: "rgb(var(--destructive-foreground) / <alpha-value>)",
         },
         muted: {
-          DEFAULT: "oklch(var(--muted) / <alpha-value>)",
-          foreground: "oklch(var(--muted-foreground) / <alpha-value>)",
+          DEFAULT: "rgb(var(--muted) / <alpha-value>)",
+          foreground: "rgb(var(--muted-foreground) / <alpha-value>)",
         },
         accent: {
-          DEFAULT: "oklch(var(--accent) / <alpha-value>)",
-          foreground: "oklch(var(--accent-foreground))",
+          DEFAULT: "rgb(var(--accent) / <alpha-value>)",
+          foreground: "rgb(var(--accent-foreground) / <alpha-value>)",
         },
         popover: {
-          DEFAULT: "oklch(var(--popover))",
-          foreground: "oklch(var(--popover-foreground))",
+          DEFAULT: "rgb(var(--popover) / <alpha-value>)",
+          foreground: "rgb(var(--popover-foreground) / <alpha-value>)",
         },
         card: {
-          DEFAULT: "oklch(var(--card))",
-          foreground: "oklch(var(--card-foreground))",
+          DEFAULT: "rgb(var(--card) / <alpha-value>)",
+          foreground: "rgb(var(--card-foreground) / <alpha-value>)",
         },
-        chart: {
-          1: "oklch(var(--chart-1))",
-          2: "oklch(var(--chart-2))",
-          3: "oklch(var(--chart-3))",
-          4: "oklch(var(--chart-4))",
-          5: "oklch(var(--chart-5))",
+        // AIEC semantic tokens, exposed directly for components that need
+        // a theme value Tailwind's generic slots above don't cover
+        // (e.g. Slate's reserved safety red, Premium's ring-only gold).
+        aiec: {
+          surface: "rgb(var(--aiec-surface) / <alpha-value>)",
+          "surface-2": "rgb(var(--aiec-surface-2) / <alpha-value>)",
+          ink: "rgb(var(--aiec-ink) / <alpha-value>)",
+          "ink-2": "rgb(var(--aiec-ink-2) / <alpha-value>)",
+          accent: "rgb(var(--aiec-accent, var(--aiec-focus)) / <alpha-value>)",
+          "accent-2": "rgb(var(--aiec-accent-2, var(--aiec-accent)) / <alpha-value>)",
+          safety: "rgb(var(--aiec-safety, 255 77 61) / <alpha-value>)",
+          focus: "rgb(var(--aiec-focus) / <alpha-value>)",
+          demo: "rgb(var(--aiec-demo-orange) / <alpha-value>)",
         },
-        sidebar: {
-          DEFAULT: "oklch(var(--sidebar))",
-          foreground: "oklch(var(--sidebar-foreground))",
-          primary: "oklch(var(--sidebar-primary))",
-          "primary-foreground": "oklch(var(--sidebar-primary-foreground))",
-          accent: "oklch(var(--sidebar-accent))",
-          "accent-foreground": "oklch(var(--sidebar-accent-foreground))",
-          border: "oklch(var(--sidebar-border))",
-          ring: "oklch(var(--sidebar-ring))",
+        lifecycle: {
+          new: "rgb(var(--aiec-lifecycle-new-dark) / <alpha-value>)",
+          sales: "rgb(var(--aiec-lifecycle-sales-dark) / <alpha-value>)",
+          won: "rgb(var(--aiec-lifecycle-won-dark) / <alpha-value>)",
+          transit: "rgb(var(--aiec-lifecycle-transit-dark) / <alpha-value>)",
+          installing: "rgb(var(--aiec-lifecycle-installing-dark) / <alpha-value>)",
+          complete: "rgb(var(--aiec-lifecycle-complete-dark) / <alpha-value>)",
+          blocked: "rgb(var(--aiec-lifecycle-blocked-dark) / <alpha-value>)",
+          lost: "rgb(var(--aiec-lifecycle-lost-dark) / <alpha-value>)",
         },
+      },
+      spacing: {
+        "aiec-4": "var(--aiec-space-4)",
+        "aiec-8": "var(--aiec-space-8)",
+        "aiec-12": "var(--aiec-space-12)",
+        "aiec-16": "var(--aiec-space-16)",
+        "aiec-24": "var(--aiec-space-24)",
+        "aiec-32": "var(--aiec-space-32)",
+        "aiec-48": "var(--aiec-space-48)",
+        "aiec-64": "var(--aiec-space-64)",
+        "target-floor": "var(--aiec-target-floor)",
+        "target-primary": "var(--aiec-target-primary, var(--aiec-target-floor))",
+        "target-sos": "var(--aiec-target-sos)",
       },
       fontFamily: {
         display: ["var(--font-display)", "serif"],
         body: ["var(--font-body)", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
+        // AIEC type system — DS §1.1. Anek's width axis is the structural
+        // answer to Devanagari running 15-30% longer than English.
+        aiec: [
+          "'Anek Latin'",
+          "'Anek Devanagari'",
+          "'Noto Sans Devanagari'",
+          "system-ui",
+          "sans-serif",
+        ],
+        "aiec-serif": [
+          "'Tiro Devanagari Hindi'",
+          "'Tiro Devanagari Marathi'",
+          "Georgia",
+          "serif",
+        ],
       },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+        "aiec-input": "var(--aiec-radius-input)",
+        "aiec-card": "var(--aiec-radius-card)",
+        "aiec-sheet": "var(--aiec-radius-sheet)",
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgba(0,0,0,0.05)",
