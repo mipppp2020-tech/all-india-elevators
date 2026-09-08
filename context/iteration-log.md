@@ -81,3 +81,34 @@ Protocol, and what the next session does with this line:
   Candidate or Owner) if human direction continues in this vein, or
   `FRONTEND_REVIEW_GATE` approval / refinement feedback if not
 - COOLDOWN_STARTED_AT: 2026-09-08T14:37:39Z
+
+### ITER-002 — Sales Desk role, production code round 2
+
+- date: 2026-09-08
+- objective: continue the human-directed production-code build with the
+  next flagship role
+- spec: none formally opened — same deliberate compression as ITER-001
+- scope: Sales Desk role only — mock data, hooks, i18n (EN/MR/HI), page,
+  a shared `formatRupees` utility, role/App wiring
+- files touched: `src/frontend/src/{mocks/aiecData.ts, hooks/aiec/
+  useAiecData.ts, i18n/{en,mr,hi}.json, pages/aiec/sales-desk/index.tsx,
+  lib/utils.ts, theme/roles.ts, App.tsx}`, `context/progress-tracker.md`
+- verification performed: `pnpm typecheck`, `pnpm check`, `pnpm build`, all
+  clean; real-browser (Playwright) smoke test at 1100px and 390px widths,
+  including dragging the margin slider past the hard floor (confirmed it
+  stops exactly at the 20% wall) and the send-counter flow
+- result: 5 of 9 roles now real code (Rider, Sales Desk, Customer,
+  Technician, Admin); committed and pushed to
+  `claude/aiec-git-project-setup-zbdouo` (PR #13)
+- issues found: caught and fixed a real bug during smoke testing — the
+  margin-percentage cost-basis formula was inverted (`wall / 0.8` instead
+  of `wall * 0.8`), which displayed negative margins; also confirmed the
+  canvas's literal margin-bar colors collide with the lifecycle ramp's
+  reserved hues and substituted theme-semantic tokens instead (no new
+  gap logged — this one resolves directly from the already-sourced
+  Reserved Spectrum rule, not a genuine open question)
+- decisions made: none beyond the substitution above
+- next iteration: another flagship role (QC, Supplier, Candidate, Owner)
+  if human direction continues, or `FRONTEND_REVIEW_GATE` approval /
+  refinement feedback if not
+- COOLDOWN_STARTED_AT: 2026-09-08T15:24:59Z

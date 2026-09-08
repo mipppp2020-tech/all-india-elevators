@@ -100,5 +100,19 @@
     "navLeads": "Leads",
     "navEarnings": "Earnings",
     "navMore": "More"
+  },
+  "salesDesk": {
+    "marginPosition": "MARGIN POSITION",
+    "listLabel": "List {{amount}}",
+    "botFloorLabel": "Bot floor {{amount}}",
+    "wallLabel": "20% wall {{amount}}",
+    "currentOffer": "Current offer: {{amount}} · {{pct}}% margin",
+    "aiRecommended": "AI-recommended counter:",
+    "winProbability": "Predicted win probability {{pct}}%.",
+    "sendCounter": "Send counter",
+    "wallNote": "Slider physically cannot travel below the 20% wall — the wall is rendered, not validated after the fact.",
+    "transcriptTitle": "Full transcript & quote history",
+    "pipelineNote": "Pipeline map — home for this role, lasso filters by zone conversion history",
+    "counterSent": "Counter sent — {{amount}}"
   }
 }

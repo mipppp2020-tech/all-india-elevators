@@ -1,6 +1,7 @@
 import {
   type AdminAlert,
   type RiderSummary,
+  type SalesDeskDeal,
   mockAdminAlerts,
   mockCustomerJourney,
   mockEvidenceRejection,
@@ -10,6 +11,7 @@ import {
   mockRiderLivePosition,
   mockRiderMapPins,
   mockRiderSummary,
+  mockSalesDeskDeal,
   mockShaftReadiness,
   mockTechnicianStep,
 } from "@/mocks/aiecData";
@@ -129,6 +131,41 @@ export function useCaptureLead() {
             todayEarnings: `₹${currentEarnings + perLead}`,
           };
         },
+      );
+    },
+  });
+}
+
+export function useSalesDeskDeal() {
+  return useQuery({
+    queryKey: ["aiec", "salesDesk", "deal"],
+    queryFn: () => delay(mockSalesDeskDeal),
+    staleTime: STALE,
+  });
+}
+
+let counterVersion = 4;
+
+export function useSendCounter() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async ({ offer }: { offer: number }) => delay({ offer }, 400),
+    onSuccess: (_data, variables) => {
+      counterVersion += 1;
+      queryClient.setQueryData<SalesDeskDeal>(
+        ["aiec", "salesDesk", "deal"],
+        (prev) =>
+          prev && {
+            ...prev,
+            currentOffer: variables.offer,
+            quoteHistory: [
+              ...prev.quoteHistory,
+              {
+                id: `QUOT-0447-${String(counterVersion).padStart(2, "0")}`,
+                amount: variables.offer,
+              },
+            ],
+          },
       );
     },
   });

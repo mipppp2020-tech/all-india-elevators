@@ -67,6 +67,29 @@ Google Fonts `<link>` for now (self-hosting was flagged, not decided).
 `code-standards.md`'s no-literal-tokens rule is not yet lint-enforced in
 this codebase (flagged as a gap, not silently accepted).
 
+**2026-09-08 (expansion, still pre-approval)** — Added the Sales Desk role as
+production code: `pages/aiec/sales-desk/index.tsx` (Command theme, light
+variant — no accent fill by design; hue reserved for the one thing that earns
+it, the hard margin wall), matching `SalesDesk.dc.html`. The margin bar is a
+real Radix `Slider` bounded by `min={marginWallPrice}` so the 20% floor (NN2,
+spec 13) is physically un-draggable in the UI — not a substitute for the
+required server-side `assertMarginFloor`, but it matches spec 13's own
+requirement that "the floor is never a field the operator can type past."
+Live margin % is back-solved from the sourced 20%-floor price (cost = 0.8 ×
+wall price), not an invented pricing formula — caught and fixed a real bug
+here during smoke testing where the formula was inverted and produced
+negative margins. `useSendCounter` appends a new immutable quote version
+optimistically, mirroring `services/pricing/versions.ts`'s "every prior
+version is immutable once superseded" shape at the mock layer. Deliberately
+did NOT reuse the canvas's literal lifecycle-ramp hex values for the bar's
+fill/wall (Reserved Spectrum rule: "pins own [lifecycle hues]; controls never
+do") — used `destructive` for the wall and a neutral ink tone for the fill
+instead. `pnpm typecheck`/`pnpm check`/`pnpm build` clean; smoke-tested at
+desktop (1100px) and mobile (390px) widths, including dragging the slider
+past the wall (confirmed it stops exactly at ₹6,00,000/20%) and the counter-
+send flow. 5 of 9 roles now real code (Rider, Sales Desk, Customer,
+Technician, Admin); 4 remain canvas-only (QC, Supplier, Candidate, Owner).
+
 **2026-09-08 (expansion, still pre-approval)** — Added the Rider role as
 production code, per continued human direction to keep expanding the coded
 build: `pages/aiec/rider/index.tsx` (Sunlight theme, AAA field contrast, no

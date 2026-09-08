@@ -100,5 +100,19 @@
     "navLeads": "लीड",
     "navEarnings": "कमाई",
     "navMore": "और"
+  },
+  "salesDesk": {
+    "marginPosition": "मार्जिन स्थिति",
+    "listLabel": "लिस्ट {{amount}}",
+    "botFloorLabel": "बॉट फ़्लोर {{amount}}",
+    "wallLabel": "२०% दीवार {{amount}}",
+    "currentOffer": "मौजूदा ऑफ़र: {{amount}} · {{pct}}% मार्जिन",
+    "aiRecommended": "AI-अनुशंसित काउंटर:",
+    "winProbability": "जीतने की संभावना {{pct}}%।",
+    "sendCounter": "काउंटर भेजें",
+    "wallNote": "स्लाइडर २०% दीवार से नीचे जा ही नहीं सकता — यह दीवार बाद में जाँची नहीं जाती, पहले से ही असंभव बनाई गई है।",
+    "transcriptTitle": "पूरी बातचीत और कोट इतिहास",
+    "pipelineNote": "पाइपलाइन मानचित्र — इस भूमिका का मुख्य पृष्ठ, ज़ोन रूपांतरण इतिहास के अनुसार लैसो फ़िल्टर",
+    "counterSent": "काउंटर भेजा गया — {{amount}}"
   }
 }

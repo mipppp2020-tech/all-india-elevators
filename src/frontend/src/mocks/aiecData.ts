@@ -254,3 +254,48 @@ export const mockRiderHeatZones = [
   { id: "h1", xPct: 74.4, yPct: 21.4, rPct: 11.8 },
   { id: "h2", xPct: 23.1, yPct: 78.6, rPct: 15.4 },
 ];
+
+export interface SalesDeskQuoteVersion {
+  id: string;
+  amount: number;
+}
+
+export interface SalesDeskDeal {
+  leadId: string;
+  customerName: string;
+  escalatedNote: string;
+  customerMessage: string;
+  /** All amounts in whole rupees. The 20% margin wall (NN2) is sourced
+   * (feature-specs/13-pricing-and-margin-floor.md); `marginWallPrice` is the
+   * price floor it implies for this deal's cost basis. Everything below it
+   * is UI-only demo interactivity — spec 13 is explicit that the real
+   * enforcement is server-side (`assertMarginFloor`), never the client. */
+  listPrice: number;
+  botFloor: number;
+  marginWallPrice: number;
+  currentOffer: number;
+  aiRecommendation: string;
+  winProbabilityPct: number;
+  transcriptSummary: string;
+  quoteHistory: SalesDeskQuoteVersion[];
+}
+
+export const mockSalesDeskDeal: SalesDeskDeal = {
+  leadId: "LEAD-2231",
+  customerName: "Aparna Deshmukh",
+  escalatedNote: "Escalated · bot floor reached",
+  customerMessage: "Can you do ₹5,80,000? Competitor quoted lower.",
+  listPrice: 800_000,
+  botFloor: 615_000,
+  marginWallPrice: 600_000,
+  currentOffer: 615_000,
+  aiRecommendation:
+    "Hold at ₹6,15,000, offer one AMC quarter free. Predicted win probability 68%.",
+  winProbabilityPct: 68,
+  transcriptSummary:
+    'Bot: "Warranty is 5 years, install-time guaranteed at 14 days." Customer: "Still too high." Bot offered an 8%→5%→3% discount ladder, floor reached, escalated.',
+  quoteHistory: [
+    { id: "QUOT-0447-01", amount: 800_000 },
+    { id: "QUOT-0447-04", amount: 615_000 },
+  ],
+};
