@@ -35,6 +35,18 @@ a representative pass against every checklist bullet in `frontend-review.md`,
 built for human review now. Awaiting approval before recording
 `FRONTEND_BASELINE_V1` and continuing to contracts/database/backend.
 
+**2026-09-07 (expansion, still pre-approval)** — Added 4 more artboards per
+human direction to keep expanding the prototype rather than approve-and-move-on
+yet: `EvidenceRejection` (VerificationResult fail + AppealPath, the "most
+emotionally consequential card in the app" per UX Arch 3.7/3.8 — was missing
+from the first pass), `Handover` (10 trial runs, triple signature with
+liveness, Gate 5 disclosed), `ShaftReadiness` (10-item checklist + guest
+contractor link), `AccessibilityVariants` (Law 7's high-contrast and night
+variants, shown side by side on one Slate screen). Extended `Trilingual` with
+a Technician safety-line section (EN/MR/HI) since Technician is the
+Marathi-default, highest-exposure role and wasn't covered trilingually yet.
+19 artboards total now.
+
 ---
 
 ## Feature spec status
