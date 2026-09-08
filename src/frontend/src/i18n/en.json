@@ -86,5 +86,19 @@
     "confirmTamper": "Confirm tamper",
     "falseAlarm": "False alarm",
     "mapCalm": "{{count}} alerts pulsing · everything else calm"
+  },
+  "rider": {
+    "today": "TODAY",
+    "leadsCount": "{{count}} lead",
+    "leadsCount_other": "{{count}} leads",
+    "distance": "DISTANCE",
+    "captureCta": "CAPTURE",
+    "captureSubtitle": "{{amount}} a valid lead · target {{seconds}} seconds",
+    "capturing": "Checking…",
+    "captured": "Lead captured — {{amount}} added",
+    "navMap": "Map",
+    "navLeads": "Leads",
+    "navEarnings": "Earnings",
+    "navMore": "More"
   }
 }

@@ -6,6 +6,7 @@ import { AiecThemeProvider } from "@/theme/ThemeProvider";
 import { ALL_ROLES, type AiecRole, ROLE_THEME } from "@/theme/roles";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
+const RiderApp = lazy(() => import("@/pages/aiec/rider"));
 const CustomerApp = lazy(() => import("@/pages/aiec/customer"));
 const TechnicianApp = lazy(() => import("@/pages/aiec/technician"));
 const AdminApp = lazy(() => import("@/pages/aiec/admin"));
@@ -13,6 +14,7 @@ const AdminApp = lazy(() => import("@/pages/aiec/admin"));
 const ROLE_APP: Partial<
   Record<AiecRole, React.LazyExoticComponent<React.ComponentType>>
 > = {
+  rider: RiderApp,
   customer: CustomerApp,
   technician: TechnicianApp,
   admin: AdminApp,

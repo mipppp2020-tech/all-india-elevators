@@ -1,10 +1,15 @@
 import {
   type AdminAlert,
+  type RiderSummary,
   mockAdminAlerts,
   mockCustomerJourney,
   mockEvidenceRejection,
   mockHandover,
   mockMapPins,
+  mockRiderHeatZones,
+  mockRiderLivePosition,
+  mockRiderMapPins,
+  mockRiderSummary,
   mockShaftReadiness,
   mockTechnicianStep,
 } from "@/mocks/aiecData";
@@ -77,6 +82,55 @@ export function useAdminMapPins() {
     queryKey: ["aiec", "admin", "mapPins"],
     queryFn: () => delay(mockMapPins),
     staleTime: STALE,
+  });
+}
+
+export function useRiderSummary() {
+  return useQuery({
+    queryKey: ["aiec", "rider", "summary"],
+    queryFn: () => delay(mockRiderSummary),
+    staleTime: STALE,
+  });
+}
+
+export function useRiderMap() {
+  return useQuery({
+    queryKey: ["aiec", "rider", "map"],
+    queryFn: () =>
+      delay({
+        pins: mockRiderMapPins,
+        live: mockRiderLivePosition,
+        heatZones: mockRiderHeatZones,
+      }),
+    staleTime: STALE,
+  });
+}
+
+export function useCaptureLead() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async () => delay({ amount: "₹40" }, 500),
+    onSuccess: () => {
+      queryClient.setQueryData<RiderSummary>(
+        ["aiec", "rider", "summary"],
+        (prev) => {
+          if (!prev) return prev;
+          const perLead = Number.parseInt(
+            prev.perLeadAmount.replace(/[^0-9]/g, ""),
+            10,
+          );
+          const currentEarnings = Number.parseInt(
+            prev.todayEarnings.replace(/[^0-9]/g, ""),
+            10,
+          );
+          return {
+            ...prev,
+            leadsToday: prev.leadsToday + 1,
+            todayEarnings: `₹${currentEarnings + perLead}`,
+          };
+        },
+      );
+    },
   });
 }
 

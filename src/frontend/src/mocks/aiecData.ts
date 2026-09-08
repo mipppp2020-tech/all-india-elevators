@@ -213,3 +213,44 @@ export const mockMapPins: { id: string; lifecycle: LifecycleState }[] = [
   { id: "p4", lifecycle: "won" },
   { id: "p5", lifecycle: "new" },
 ];
+
+export interface RiderSummary {
+  todayEarnings: string;
+  leadsToday: number;
+  distanceKm: string;
+  zoneLabel: string;
+  perLeadAmount: string;
+  targetSeconds: number;
+}
+
+export const mockRiderSummary: RiderSummary = {
+  todayEarnings: "₹280",
+  leadsToday: 7,
+  distanceKm: "18.4 km",
+  zoneLabel: "Kothrud–Warje zone",
+  perLeadAmount: "₹40",
+  targetSeconds: 11,
+};
+
+/** Coordinates are percentages of the map viewport, ported 1:1 from the
+ * canvas's 390x560 viewBox (x/390, y/560) so the layout matches the
+ * approved prototype. */
+export interface RiderMapPin {
+  id: string;
+  xPct: number;
+  yPct: number;
+  lifecycle: LifecycleState;
+}
+
+export const mockRiderMapPins: RiderMapPin[] = [
+  { id: "r1", xPct: 35.9, yPct: 46.4, lifecycle: "new" },
+  { id: "r2", xPct: 60.3, yPct: 58.9, lifecycle: "sales" },
+  { id: "r3", xPct: 82.1, yPct: 48.6, lifecycle: "transit" },
+];
+
+export const mockRiderLivePosition = { xPct: 50, yPct: 73.2 };
+
+export const mockRiderHeatZones = [
+  { id: "h1", xPct: 74.4, yPct: 21.4, rPct: 11.8 },
+  { id: "h2", xPct: 23.1, yPct: 78.6, rPct: 15.4 },
+];

@@ -86,5 +86,19 @@
     "confirmTamper": "छेडछाड निश्चित करा",
     "falseAlarm": "खोटा अलार्म",
     "mapCalm": "{{count}} अलर्ट लुकलुकत आहेत · बाकी सर्व शांत"
+  },
+  "rider": {
+    "today": "आज",
+    "leadsCount": "{{count}} लीड",
+    "leadsCount_other": "{{count}} लीड्स",
+    "distance": "अंतर",
+    "captureCta": "कॅप्चर करा",
+    "captureSubtitle": "{{amount}} वैध लीडसाठी · लक्ष्य {{seconds}} सेकंद",
+    "capturing": "तपासत आहे…",
+    "captured": "लीड कॅप्चर झाली — {{amount}} जमा",
+    "navMap": "नकाशा",
+    "navLeads": "लीड्स",
+    "navEarnings": "कमाई",
+    "navMore": "अधिक"
   }
 }

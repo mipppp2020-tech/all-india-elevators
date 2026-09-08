@@ -43,7 +43,7 @@ export const ROLE_THEME: Record<AiecRole, RoleThemeConfig> = {
     theme: "sunlight",
     variant: "default",
     label: "Rider",
-    implemented: false,
+    implemented: true,
   },
   salesDesk: {
     theme: "command",

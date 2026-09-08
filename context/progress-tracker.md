@@ -67,6 +67,30 @@ Google Fonts `<link>` for now (self-hosting was flagged, not decided).
 `code-standards.md`'s no-literal-tokens rule is not yet lint-enforced in
 this codebase (flagged as a gap, not silently accepted).
 
+**2026-09-08 (expansion, still pre-approval)** — Added the Rider role as
+production code, per continued human direction to keep expanding the coded
+build: `pages/aiec/rider/index.tsx` (Sunlight theme, AAA field contrast, no
+`micro` text), matching `Rider.dc.html`. Money strip (today's earnings ·
+lead count · distance), a map placeholder reusing `LifecyclePin` at map-pin
+scale for own-captured leads (grey "new"/blue "sales"/orange "transit" —
+these map 1:1 onto the existing 8-hue lifecycle ramp and its shapes, so no
+new colour was invented for the canvas's own-captured-pin palette), opportunity
+heat zones drawn from the theme's own accent token (not the canvas's literal
+green/pink), a live-position dot reusing the theme's accent/focus token
+(the canvas's literal blue dot had no corresponding design-system token —
+flagged, not silently copied as a hex literal), the CAPTURE button and
+₹40/lead flow wired to a new `useCaptureLead` mutation that live-updates
+today's earnings and lead count, and a 4-item bottom nav (Map/Leads/Earnings/
+More), fully trilingual including the nav labels (Rider is the Marathi-default
+role per DS §0's own framing — nav labels were caught and localized rather
+than left as English literals). `roles.ts` flips `rider.implemented` to
+`true`; `App.tsx` wires the lazy route. `pnpm typecheck`/`pnpm check`/
+`pnpm build` all pass clean; smoke-tested in a real browser at phone (390px)
+and tablet (834px) widths, including the capture flow and an EN→MR language
+switch mid-session — all correct. 4 of 9 roles now real code (Rider,
+Customer, Technician, Admin); 5 remain canvas-only (Sales Desk, QC, Supplier,
+Candidate, Owner).
+
 **2026-09-07 (expansion, still pre-approval)** — Added 4 more artboards per
 human direction to keep expanding the prototype rather than approve-and-move-on
 yet: `EvidenceRejection` (VerificationResult fail + AppealPath, the "most
