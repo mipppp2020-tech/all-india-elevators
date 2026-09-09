@@ -67,6 +67,32 @@ Google Fonts `<link>` for now (self-hosting was flagged, not decided).
 `code-standards.md`'s no-literal-tokens rule is not yet lint-enforced in
 this codebase (flagged as a gap, not silently accepted).
 
+**2026-09-09 (expansion, still pre-approval)** — Added the QC Inspector role
+as production code: `pages/aiec/qc/index.tsx` (Slate theme, judicial
+variant), matching `QC.dc.html`. The 18-item/8-group checklist is real —
+group names and item vocabulary are sourced verbatim from PRD §14.1's table,
+though that table names only 8 group-level topics, not 18 discrete items, so
+the exact merge into 18 items is an inference, logged as
+`current-issues.md` G26 (`[SOURCE/INFERENCE]`, CONFIGURATION REQUIRED — needs
+a human decision on the authoritative roster before this becomes the real
+inspection form). Implements Law VII exception 1 precisely: PASS/CONDITIONAL/
+FAIL render as three identically sized, weighted and coloured buttons — no
+green/red anywhere — with only a neutral grayscale ring marking the current
+selection. A photo (reusing `EvidenceCapture`) is mandatory on every item; a
+note is mandatory unless PASS, enforced by disabling "Next item" until
+satisfied. Ends in a summary (rework list for any non-PASS item, all sourced
+group/item text) and a sign-and-submit step, routing to either a "shaft
+cleared" or "rework list sent, re-inspection auto-booked" outcome — both
+copy lines paraphrase PRD §14.1 directly. Earnings line uses the PRD's exact
+sourced figures (₹450 report, +₹150 confirmed-defect bonus). SOS
+(`SafetyOverride`) is present throughout per spec 17's "permanently present"
+mobile requirement. `pnpm typecheck`/`pnpm check`/`pnpm build` all clean;
+smoke-tested in a real browser through both branches — a FAIL with a
+required note blocking progression until filled, and a full 18-item
+all-PASS run — confirming the note-gate and both outcome screens render
+correctly. 6 of 9 roles now real code (Rider, Sales Desk, Customer, QC,
+Technician, Admin); 3 remain canvas-only (Supplier, Candidate, Owner).
+
 **2026-09-08 (expansion, still pre-approval)** — Added the Sales Desk role as
 production code: `pages/aiec/sales-desk/index.tsx` (Command theme, light
 variant — no accent fill by design; hue reserved for the one thing that earns

@@ -1,5 +1,6 @@
 import {
   type AdminAlert,
+  type QcVerdict,
   type RiderSummary,
   type SalesDeskDeal,
   mockAdminAlerts,
@@ -7,6 +8,7 @@ import {
   mockEvidenceRejection,
   mockHandover,
   mockMapPins,
+  mockQcChecklist,
   mockRiderHeatZones,
   mockRiderLivePosition,
   mockRiderMapPins,
@@ -168,6 +170,27 @@ export function useSendCounter() {
           },
       );
     },
+  });
+}
+
+export function useQcChecklist() {
+  return useQuery({
+    queryKey: ["aiec", "qc", "checklist"],
+    queryFn: () => delay(mockQcChecklist),
+    staleTime: STALE,
+  });
+}
+
+export function useSignQcReport() {
+  return useMutation({
+    mutationFn: async (results: Record<string, QcVerdict>) =>
+      delay(
+        {
+          allPass: Object.values(results).every((v) => v === "PASS"),
+          count: Object.keys(results).length,
+        },
+        500,
+      ),
   });
 }
 

@@ -114,5 +114,26 @@
     "transcriptTitle": "पूर्ण संभाषण आणि कोट इतिहास",
     "pipelineNote": "पाइपलाइन नकाशा — या भूमिकेचे मुख्य पान, झोन रूपांतरण इतिहासानुसार लॅसो फिल्टर",
     "counterSent": "काउंटर पाठवला — {{amount}}"
+  },
+  "qc": {
+    "itemOf": "आयटम {{n}} / {{total}} · {{group}}",
+    "referenceCorrect": "संदर्भ · योग्य",
+    "referenceIncorrect": "संदर्भ · अयोग्य",
+    "yourPhoto": "तुमचा फोटो",
+    "noteRequired": "PASS वगळता नोंद अनिवार्य आहे.",
+    "notePlaceholder": "तुम्ही काय पाहिले ते लिहा",
+    "verdictPass": "PASS",
+    "verdictConditional": "CONDITIONAL",
+    "verdictFail": "FAIL",
+    "equalWeightNote": "समान वजन, आकार आणि रंग — सर्व काही पास करणाऱ्या इन्स्पेक्टरला जास्त काही मिळत नाही; बोनस निश्चित दोष पकडण्यासाठी आहे.",
+    "next": "पुढील आयटम",
+    "earnings": "{{fee}} रिपोर्ट · +{{bonus}} निश्चित दोष",
+    "summaryTitle": "रिपोर्ट सारांश",
+    "summaryAllPass": "सर्व {{total}} आयटम पास झाले.",
+    "summaryRework": "{{total}} पैकी {{count}} आयटमना पुनर्काम आवश्यक आहे.",
+    "signAndSubmit": "स्वाक्षरी करा आणि रिपोर्ट सबमिट करा",
+    "signedTitle": "रिपोर्ट स्वाक्षरीत",
+    "signedAllPass": "शाफ्ट मंजूर — रेखाचित्रे प्रसिद्ध, साहित्य वाटप झाले.",
+    "signedRework": "पुनर्काम यादी नोंदवलेल्या फोटोंसह ग्राहकाला पाठवली. पुनर्तपासणी आपोआप बुक झाली."
   }
 }

@@ -61,7 +61,7 @@ export const ROLE_THEME: Record<AiecRole, RoleThemeConfig> = {
     theme: "slate",
     variant: "judicial",
     label: "QC Inspector",
-    implemented: false,
+    implemented: true,
   },
   supplier: {
     theme: "command",

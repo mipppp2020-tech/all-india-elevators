@@ -112,3 +112,39 @@ Protocol, and what the next session does with this line:
   if human direction continues, or `FRONTEND_REVIEW_GATE` approval /
   refinement feedback if not
 - COOLDOWN_STARTED_AT: 2026-09-08T15:24:59Z
+
+### ITER-003 — QC Inspector role, production code round 2
+
+- date: 2026-09-09
+- objective: continue the human-directed production-code build with the
+  next flagship role
+- spec: none formally opened — same deliberate compression as ITER-001/002;
+  overlaps feature-specs/17-qc-clearance.md (Gate 2) for the business rules
+  honored (ALL-PASS-only cascade, mandatory photo/note, equal-weight verdict
+  controls)
+- scope: QC Inspector role only — mock checklist data, hooks, i18n
+  (EN/MR/HI), page, role/App wiring
+- files touched: `src/frontend/src/{mocks/aiecData.ts, hooks/aiec/
+  useAiecData.ts, i18n/{en,mr,hi}.json, pages/aiec/qc/index.tsx,
+  theme/roles.ts, App.tsx}`, `context/progress-tracker.md`
+- verification performed: `pnpm typecheck`, `pnpm check`, `pnpm build`, all
+  clean; real-browser (Playwright) smoke test at 390px covering both
+  outcome branches — a FAIL verdict with the note-gate blocking "Next item"
+  until filled, then confirmed enabled after; a full 18-item all-PASS run
+  reaching the "shaft cleared" screen; a separate run reaching the rework
+  summary and sign-and-submit
+- result: 6 of 9 roles now real code (Rider, Sales Desk, Customer, QC,
+  Technician, Admin); committed and pushed to
+  `claude/aiec-git-project-setup-zbdouo` (PR #13)
+- issues found: PRD §14.1's checklist table names 8 groups with sourced
+  sub-topics but states the total as 18 items — a literal split of the
+  sub-topics yields ~26, not 18. Logged as `current-issues.md` G26
+  (CONFIGURATION REQUIRED): shipped a demo 18-item roster that merges the
+  sourced sub-topics down to 18, with the merge choice (not the vocabulary)
+  flagged as an inference pending a human decision on the authoritative
+  roster
+- decisions made: none beyond G26's interim roster
+- next iteration: another flagship role (Supplier, Candidate, Owner) if
+  human direction continues, or `FRONTEND_REVIEW_GATE` approval /
+  refinement feedback if not
+- COOLDOWN_STARTED_AT: 2026-09-09T03:50:44Z

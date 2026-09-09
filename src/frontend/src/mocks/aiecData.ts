@@ -280,6 +280,49 @@ export interface SalesDeskDeal {
   quoteHistory: SalesDeskQuoteVersion[];
 }
 
+export type QcVerdict = "PASS" | "CONDITIONAL" | "FAIL";
+
+export interface QcChecklistItem {
+  id: string;
+  group: string;
+  name: string;
+}
+
+/**
+ * PRD §14.1's checklist table names 8 groups with sourced sub-topics
+ * (e.g. Dimensions: "Width, depth, plumb, diagonal, at 3 heights") but
+ * states the total as "an 18-item checklist" — a literal split of every
+ * sub-topic yields ~26, not 18. The group names and every item's
+ * vocabulary below are sourced verbatim from that table; only which
+ * sub-topics combine into a single item is an inference made to reconcile
+ * the stated count (current-issues.md G26 — [SOURCE/INFERENCE]).
+ */
+export const mockQcChecklist: QcChecklistItem[] = [
+  { id: "d1", group: "Dimensions", name: "Width & depth, 3 heights" },
+  { id: "d2", group: "Dimensions", name: "Plumb check, 3 heights" },
+  { id: "d3", group: "Dimensions", name: "Diagonal check, 3 heights" },
+  { id: "p1", group: "Pit", name: "Depth & waterproofing" },
+  { id: "p2", group: "Pit", name: "Drainage & cleanliness" },
+  { id: "h1", group: "Headroom", name: "Clear height" },
+  { id: "h2", group: "Headroom", name: "Obstructions" },
+  { id: "m1", group: "Machine room", name: "Space & ventilation" },
+  { id: "m2", group: "Machine room", name: "Access" },
+  { id: "m3", group: "Machine room", name: "Floor strength" },
+  { id: "e1", group: "Electrical", name: "3-phase supply" },
+  { id: "e2", group: "Electrical", name: "Earthing" },
+  { id: "e3", group: "Electrical", name: "DB rating & cable route" },
+  { id: "o1", group: "Openings", name: "Landing door sizes, every floor" },
+  { id: "s1", group: "Safety", name: "Barricading & access" },
+  { id: "s2", group: "Safety", name: "Scaffold" },
+  { id: "st1", group: "Site", name: "Container approach & storage" },
+  { id: "st2", group: "Site", name: "Water & light on site" },
+];
+
+/** ₹450 report fee, +₹150 confirmed-defect bonus — both sourced verbatim
+ * from PRD §14.1. */
+export const QC_REPORT_FEE = "₹450";
+export const QC_DEFECT_BONUS = "₹150";
+
 export const mockSalesDeskDeal: SalesDeskDeal = {
   leadId: "LEAD-2231",
   customerName: "Aparna Deshmukh",

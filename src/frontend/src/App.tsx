@@ -9,6 +9,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 const RiderApp = lazy(() => import("@/pages/aiec/rider"));
 const SalesDeskApp = lazy(() => import("@/pages/aiec/sales-desk"));
 const CustomerApp = lazy(() => import("@/pages/aiec/customer"));
+const QcApp = lazy(() => import("@/pages/aiec/qc"));
 const TechnicianApp = lazy(() => import("@/pages/aiec/technician"));
 const AdminApp = lazy(() => import("@/pages/aiec/admin"));
 
@@ -18,6 +19,7 @@ const ROLE_APP: Partial<
   rider: RiderApp,
   salesDesk: SalesDeskApp,
   customer: CustomerApp,
+  qc: QcApp,
   technician: TechnicianApp,
   admin: AdminApp,
 };

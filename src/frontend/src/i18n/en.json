@@ -114,5 +114,26 @@
     "transcriptTitle": "Full transcript & quote history",
     "pipelineNote": "Pipeline map — home for this role, lasso filters by zone conversion history",
     "counterSent": "Counter sent — {{amount}}"
+  },
+  "qc": {
+    "itemOf": "ITEM {{n}} OF {{total}} · {{group}}",
+    "referenceCorrect": "reference · correct",
+    "referenceIncorrect": "reference · incorrect",
+    "yourPhoto": "Your photo",
+    "noteRequired": "Mandatory note required unless PASS.",
+    "notePlaceholder": "Describe what you observed",
+    "verdictPass": "PASS",
+    "verdictConditional": "CONDITIONAL",
+    "verdictFail": "FAIL",
+    "equalWeightNote": "Identical weight, size and colour — an inspector who passes everything earns nothing extra; the bonus is for catching a confirmed defect.",
+    "next": "Next item",
+    "earnings": "{{fee}} report · +{{bonus}} confirmed defect",
+    "summaryTitle": "Report summary",
+    "summaryAllPass": "All {{total}} items passed.",
+    "summaryRework": "{{count}} of {{total}} items need rework.",
+    "signAndSubmit": "Sign & submit report",
+    "signedTitle": "Report signed",
+    "signedAllPass": "Shaft cleared — drawings released, material allocated.",
+    "signedRework": "Rework list sent to customer with annotated photos. Re-inspection auto-booked."
   }
 }

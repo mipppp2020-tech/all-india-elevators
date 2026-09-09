@@ -114,5 +114,26 @@
     "transcriptTitle": "पूरी बातचीत और कोट इतिहास",
     "pipelineNote": "पाइपलाइन मानचित्र — इस भूमिका का मुख्य पृष्ठ, ज़ोन रूपांतरण इतिहास के अनुसार लैसो फ़िल्टर",
     "counterSent": "काउंटर भेजा गया — {{amount}}"
+  },
+  "qc": {
+    "itemOf": "आइटम {{n}} / {{total}} · {{group}}",
+    "referenceCorrect": "संदर्भ · सही",
+    "referenceIncorrect": "संदर्भ · गलत",
+    "yourPhoto": "आपकी फ़ोटो",
+    "noteRequired": "PASS को छोड़कर नोट अनिवार्य है।",
+    "notePlaceholder": "आपने क्या देखा लिखें",
+    "verdictPass": "PASS",
+    "verdictConditional": "CONDITIONAL",
+    "verdictFail": "FAIL",
+    "equalWeightNote": "समान वज़न, आकार और रंग — सब कुछ पास करने वाले निरीक्षक को अतिरिक्त कुछ नहीं मिलता; बोनस पुष्टि किए गए दोष को पकड़ने के लिए है।",
+    "next": "अगला आइटम",
+    "earnings": "{{fee}} रिपोर्ट · +{{bonus}} पुष्टि किया दोष",
+    "summaryTitle": "रिपोर्ट सारांश",
+    "summaryAllPass": "सभी {{total}} आइटम पास हुए।",
+    "summaryRework": "{{total}} में से {{count}} आइटम को पुनः कार्य चाहिए।",
+    "signAndSubmit": "हस्ताक्षर करें और रिपोर्ट सबमिट करें",
+    "signedTitle": "रिपोर्ट हस्ताक्षरित",
+    "signedAllPass": "शाफ़्ट मंज़ूर — ड्रॉइंग जारी, सामग्री आवंटित।",
+    "signedRework": "पुनः कार्य सूची एनोटेटेड फ़ोटो के साथ ग्राहक को भेजी गई। पुनः-निरीक्षण अपने आप बुक हुआ।"
   }
 }
