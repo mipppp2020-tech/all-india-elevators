@@ -1,0 +1,36 @@
+/**
+ * Executive — Owner. Source: 02_AIEC_Design_System.md §2.2.
+ * Almost no colour. Two semantic values for direction of travel, nothing else.
+ */
+[data-theme="executive"] {
+  --aiec-surface: 8 9 11; /* #08090B */
+  --aiec-ink: 242 245 248; /* #F2F5F8 */
+  --aiec-ink-2: 126 136 148; /* #7E8894 */
+  --aiec-positive: 47 163 107; /* #2FA36B */
+  --aiec-negative: 242 86 74; /* #F2564A */
+  --aiec-border: 28 31 35;
+  --aiec-focus: 76 141 246;
+
+  --aiec-target-primary: var(--aiec-target-floor);
+  --aiec-contrast-floor: 4.5;
+
+  --background: var(--aiec-surface);
+  --foreground: var(--aiec-ink);
+  --card: 15 17 20;
+  --card-foreground: var(--aiec-ink);
+  --popover: 15 17 20;
+  --popover-foreground: var(--aiec-ink);
+  --primary: var(--aiec-ink);
+  --primary-foreground: var(--aiec-surface);
+  --secondary: 15 17 20;
+  --secondary-foreground: var(--aiec-ink);
+  --muted: 15 17 20;
+  --muted-foreground: var(--aiec-ink-2);
+  --accent: 15 17 20;
+  --accent-foreground: var(--aiec-ink);
+  --destructive: var(--aiec-negative);
+  --destructive-foreground: 242 245 248;
+  --border: var(--aiec-border);
+  --input: var(--aiec-border);
+  --ring: var(--aiec-focus);
+}

@@ -1,0 +1,98 @@
+/**
+ * AIEC design primitives — theme-independent.
+ * Source: 02_AIEC_Design_System.md §§1.2, 3, 4.
+ * These never change per theme; only surface/ink/accent do (see theme files).
+ */
+:root {
+  /* Space — base unit 4px. DS §3.1 */
+  --aiec-space-4: 4px;
+  --aiec-space-8: 8px;
+  --aiec-space-12: 12px;
+  --aiec-space-16: 16px;
+  --aiec-space-24: 24px;
+  --aiec-space-32: 32px;
+  --aiec-space-48: 48px;
+  --aiec-space-64: 64px;
+
+  /* Edge safe-band. Stricter of PRD 8px / DS 16px applies (never-weaken rule). DS §3.2 */
+  --aiec-safe-edge: 16px;
+  --aiec-safe-edge-bottom: 24px;
+
+  /* Demo ribbon — fixed orange across every theme (Law 10 / Part 0.8),
+     deliberately NOT theme-driven since it must read identically no matter
+     which role's screen it sits on top of. */
+  --aiec-demo-orange: 232 108 31; /* distinct from Sunlight's control-only accent */
+
+  /* Radius. DS §3.5 */
+  --aiec-radius-input: 4px;
+  --aiec-radius-card: 8px;
+  --aiec-radius-sheet: 16px;
+  --aiec-radius-pill: 9999px;
+
+  /* Touch targets. DS §3.3 */
+  --aiec-target-floor: 48px;
+  --aiec-target-sunlight-primary: 72px;
+  --aiec-target-slate-evidence: 64px;
+  --aiec-target-slate-shutter: 72px;
+  --aiec-target-sos: 64px;
+  --aiec-target-command-desktop: 32px;
+  --aiec-target-gap-field: 12px;
+
+  /* Motion durations. DS §4 */
+  --aiec-motion-micro: 90ms;
+  --aiec-motion-transition: 240ms;
+  --aiec-motion-progress: 420ms;
+  --aiec-motion-reward: 700ms;
+  --aiec-motion-alert: 160ms;
+  --aiec-motion-spatial: 600ms;
+  --aiec-motion-confirmation: 1200ms;
+
+  --aiec-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --aiec-ease-transition: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --aiec-ease-alert: cubic-bezier(0, 0, 0, 1);
+  --aiec-ease-spatial: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Type scale — modular 1.25, rem-based so 200% OS scaling works natively. DS §1.2 */
+  --aiec-text-display: 2.5rem;
+  --aiec-text-display-lh: 2.75rem;
+
+  /* Command / Executive / Premium (non-field) */
+  --aiec-text-title-l: 1.75rem;
+  --aiec-text-title-l-lh: 2.125rem;
+  --aiec-text-title: 1.375rem;
+  --aiec-text-title-lh: 1.75rem;
+  --aiec-text-body-l: 1.0625rem;
+  --aiec-text-body-l-lh: 1.625rem;
+  --aiec-text-body: 0.9375rem;
+  --aiec-text-body-lh: 1.375rem;
+  --aiec-text-caption: 0.8125rem;
+  --aiec-text-caption-lh: 1.125rem;
+  --aiec-text-micro: 0.6875rem;
+  --aiec-text-micro-lh: 1rem;
+
+  /* Sunlight / Slate (field) — shifted up, micro banned */
+  --aiec-text-field-title-l: 2rem;
+  --aiec-text-field-title-l-lh: 2.5rem;
+  --aiec-text-field-title: 1.625rem;
+  --aiec-text-field-title-lh: 2.125rem;
+  --aiec-text-field-body-l: 1.375rem;
+  --aiec-text-field-body-l-lh: 2rem;
+  --aiec-text-field-body: 1.25rem;
+  --aiec-text-field-body-lh: 1.875rem;
+  --aiec-text-field-caption: 1.0625rem;
+  --aiec-text-field-caption-lh: 1.5rem;
+
+  /* Reduced-motion equivalents apply globally via the media query below — DS §4.2 */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --aiec-motion-micro: 0ms;
+    --aiec-motion-transition: 0ms;
+    --aiec-motion-progress: 0ms;
+    --aiec-motion-reward: 0ms;
+    --aiec-motion-alert: 0ms;
+    --aiec-motion-spatial: 0ms;
+    --aiec-motion-confirmation: 0ms;
+  }
+}

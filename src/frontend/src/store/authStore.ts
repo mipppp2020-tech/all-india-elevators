@@ -1,4 +1,3 @@
-import type { UserRole } from "@/components/Layout";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
@@ -78,17 +77,3 @@ export const useAuthStore = create<AuthState>()(
     },
   ),
 );
-
-/** Map backend Role enum string to UserRole for Layout compatibility */
-export function backendRoleToUserRole(role: AuthRole): UserRole {
-  switch (role) {
-    case "admin":
-      return "admin";
-    case "client":
-      return "client";
-    case "technician":
-      return "technician";
-    default:
-      return "client";
-  }
-}
